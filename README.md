@@ -1,4 +1,4 @@
-# BYTE AI — Phase 1 Foundation
+# BYTE AI
 
 **Learn Smarter. Understand Deeper.**
 
