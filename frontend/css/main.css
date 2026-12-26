@@ -717,3 +717,349 @@ main{min-width:0;padding:30px clamp(18px,4vw,48px)}.topbar{display:flex;justify-
   }
 
 }
+
+
+/* =========================================
+   BYTE AI DASHBOARD — MIDNIGHT BLUE
+========================================= */
+
+:root {
+  --cyan: #087bff;
+  --purple: #087bff;
+  --bg: #080d18;
+  --panel: #0d1422;
+  --card: #111b2c;
+  --text: #f8fafc;
+  --muted: #aab6c8;
+  --border: #26344b;
+}
+
+/* MAIN LAYOUT */
+
+.app {
+  grid-template-columns: 270px minmax(0, 1fr);
+  background: var(--bg);
+}
+
+.sidebar {
+  background: #0d1422;
+  border-right: 1px solid #1c2b42;
+  padding: 32px 20px;
+  gap: 35px;
+}
+
+.brand {
+  font-size: 1.8rem;
+  padding: 5px 12px;
+}
+
+.brand span {
+  color: #087bff;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.nav a,
+.nav button {
+  padding: 14px 16px;
+  border-radius: 12px;
+  color: #aab6c8;
+  transition: .2s ease;
+}
+
+.nav a.active,
+.nav a:hover,
+.nav button:hover {
+  background: #087bff;
+  color: white;
+}
+
+/* MAIN AREA */
+
+main {
+  padding: 30px clamp(20px, 4vw, 50px);
+  min-width: 0;
+}
+
+.content {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.topbar {
+  margin-bottom: 38px;
+}
+
+.welcome {
+  margin-bottom: 28px;
+}
+
+.welcome h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.welcome p {
+  margin-top: 8px;
+}
+
+/* ASK BYTE WORKSPACE */
+
+.byte-workspace {
+  width: 100%;
+  padding: 25px;
+  border: 1px solid #087bff;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 100%, #087bff20, transparent 45%),
+    linear-gradient(135deg, #101c30, #0b1424);
+  box-shadow: 0 12px 35px #0002;
+}
+
+.byte-workspace h2 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.byte-spark {
+  color: #38b6ff;
+  font-size: 1.7rem;
+}
+
+.byte-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 16px;
+  border: 1px solid #405474;
+  border-radius: 15px;
+  background: #18263b;
+}
+
+.byte-input input {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 12px 4px;
+  min-width: 0;
+}
+
+.byte-input input:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+.send-btn {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #087bff;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.byte-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.tool-btn {
+  padding: 11px 19px;
+  border: 1px solid #344761;
+  border-radius: 30px;
+  background: #17243a;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tool-btn:hover {
+  border-color: #087bff;
+  background: #087bff18;
+}
+
+.youtube-icon {
+  color: #ff3434;
+}
+
+/* LESSONS SECTION */
+
+.lessons-section {
+  width: 100%;
+  margin-top: 38px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.lessons-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.lessons-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.lessons-icon {
+  font-size: 1.7rem;
+}
+
+/* ADD FOLDER */
+
+.folder-form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 420px;
+}
+
+.folder-form input {
+  width: 150px;
+  padding: 11px 12px;
+  background: #111b2c;
+  border-color: #263a56;
+}
+
+.add-folder-btn {
+  white-space: nowrap;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 11px;
+  background: #087bff;
+  color: white;
+  font-weight: 700;
+}
+
+.add-folder-btn:hover,
+.send-btn:hover {
+  background: #0065dc;
+}
+
+/* FULL-WIDTH LESSON ROWS */
+
+.lessons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.folder-row {
+  width: 100%;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 22px;
+  border: 1px solid #26344b;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #111b2c, #101725);
+  transition: .2s ease;
+}
+
+.folder-row:hover {
+  border-color: #087bff;
+  background: #14233a;
+  transform: translateY(-1px);
+}
+
+.folder-row span {
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.folder-row small {
+  color: #8999b0;
+  white-space: nowrap;
+}
+
+.lessons-list > .muted {
+  padding: 20px 0;
+}
+
+.form-message {
+  color: #38b6ff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .lessons-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .folder-form {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .folder-form input {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  main {
+    padding: 20px 15px;
+  }
+
+  .byte-workspace {
+    padding: 18px;
+  }
+
+  .byte-workspace h2 {
+    font-size: 1.1rem;
+  }
+
+  .byte-tools {
+    gap: 8px;
+  }
+
+  .tool-btn {
+    padding: 10px 12px;
+    font-size: .82rem;
+  }
+
+  .folder-form {
+    flex-wrap: wrap;
+  }
+
+  .folder-form input {
+    min-width: 100%;
+  }
+
+  .add-folder-btn {
+    width: 100%;
+  }
+
+  .folder-row {
+    padding: 14px;
+  }
+}
