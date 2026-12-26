@@ -1,3 +1,4 @@
+
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Response, status
@@ -11,10 +12,18 @@ router = APIRouter(prefix="/folders", tags=["folders"])
 
 
 @router.get("")
-async def list_folders(db: Annotated[UserSupabase, Depends(get_db)]):
+async def list_folders(
+    db: Annotated[UserSupabase, Depends(get_db)],
+    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
+):
     return await db.request(
-        "GET", "folders",
-        params={"select": "id,name,created_at,updated_at", "order": "created_at.desc"},
+        "GET",
+        "folders",
+        params={
+            "select": "id,name,created_at,updated_at",
+            "user_id": f"eq.{user.id}",
+            "order": "created_at.desc",
+        },
     ) or []
 
 
@@ -25,7 +34,8 @@ async def create_folder(
     user: Annotated[AuthenticatedUser, Depends(get_current_user)],
 ):
     rows = await db.request(
-        "POST", "folders",
+        "POST",
+        "folders",
         json={"user_id": user.id, "name": payload.name.strip()},
         prefer="return=representation",
     )
@@ -36,6 +46,14 @@ async def create_folder(
 async def delete_folder(
     folder_id: str,
     db: Annotated[UserSupabase, Depends(get_db)],
+    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
 ):
-    await db.request("DELETE", "folders", params={"id": f"eq.{folder_id}"})
+    await db.request(
+        "DELETE",
+        "folders",
+        params={
+            "id": f"eq.{folder_id}",
+            "user_id": f"eq.{user.id}",
+        },
+    )
     return Response(status_code=status.HTTP_204_NO_CONTENT)
