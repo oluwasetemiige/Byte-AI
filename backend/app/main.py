@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.api.routes import folders, profile
+from app.api.routes import documents, folders, profile
 
 settings = get_settings()
 app = FastAPI(
@@ -21,6 +21,7 @@ app.add_middleware(
 
 app.include_router(profile.router, prefix=settings.api_v1_prefix)
 app.include_router(folders.router, prefix=settings.api_v1_prefix)
+app.include_router(documents.router, prefix=settings.api_v1_prefix)
 
 
 @app.get("/health", tags=["system"])

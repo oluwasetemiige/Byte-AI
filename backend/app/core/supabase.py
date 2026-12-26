@@ -1,5 +1,7 @@
 
 import logging
+from urllib.parse import quote
+
 import httpx
 from fastapi import HTTPException
 
@@ -10,30 +12,43 @@ logger = logging.getLogger(__name__)
 
 
 class UserSupabase:
-    """Small user-scoped PostgREST client."""
+    """User-scoped Supabase REST and Storage client."""
 
     def __init__(self, user: AuthenticatedUser, client: httpx.AsyncClient):
         settings = get_settings()
+
         self.base_url = settings.supabase_url.rstrip("/")
         self.headers = {
             "apikey": settings.supabase_anon_key,
             "Authorization": f"Bearer {self._token_from_user(user)}",
             "Content-Type": "application/json",
         }
+
         self.client = client
         self.user = user
 
     @staticmethod
     def _token_from_user(user: AuthenticatedUser) -> str:
         token = getattr(user, "access_token", None)
+
         if not token:
             raise RuntimeError(
                 "Verified access token was not attached to the user context"
             )
+
         return token
 
-    async def request(self, method: str, table: str, *, params=None, json=None, prefer=None):
+    async def request(
+        self,
+        method: str,
+        table: str,
+        *,
+        params=None,
+        json=None,
+        prefer=None,
+    ):
         headers = dict(self.headers)
+
         if prefer:
             headers["Prefer"] = prefer
 
@@ -52,6 +67,7 @@ class UserSupabase:
                 table,
                 response.text[:1000],
             )
+
             raise HTTPException(
                 status_code=400,
                 detail="The requested data operation could not be completed",
@@ -59,5 +75,41 @@ class UserSupabase:
 
         if not response.content:
             return None
+
+        return response.json()
+
+    async def upload_file(
+        self,
+        bucket: str,
+        path: str,
+        content: bytes,
+        content_type: str,
+    ):
+        encoded_path = quote(path, safe="/")
+
+        headers = {
+            "apikey": self.headers["apikey"],
+            "Authorization": self.headers["Authorization"],
+            "Content-Type": content_type,
+            "x-upsert": "false",
+        }
+
+        response = await self.client.post(
+            f"{self.base_url}/storage/v1/object/{bucket}/{encoded_path}",
+            headers=headers,
+            content=content,
+        )
+
+        if response.status_code >= 400:
+            logger.error(
+                "Storage upload failed | Status: %s | Response: %s",
+                response.status_code,
+                response.text[:1000],
+            )
+
+            raise HTTPException(
+                status_code=400,
+                detail="Document upload could not be completed",
+            )
 
         return response.json()

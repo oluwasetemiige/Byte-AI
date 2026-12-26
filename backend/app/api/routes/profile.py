@@ -1,3 +1,4 @@
+
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
@@ -11,12 +12,30 @@ router = APIRouter(prefix="/profile", tags=["profile"])
 
 
 @router.get("")
-async def read_profile(db: Annotated[UserSupabase, Depends(get_db)]):
-    rows = await db.request("GET", "profiles", params={"select": "id,full_name,created_at,updated_at", "limit": "1"})
-    preferences = await db.request(
-        "GET", "user_preferences",
-        params={"select": "learning_interests,preferred_learning_style", "limit": "1"},
+async def read_profile(
+    db: Annotated[UserSupabase, Depends(get_db)],
+    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
+):
+    rows = await db.request(
+        "GET",
+        "profiles",
+        params={
+            "select": "id,full_name,created_at,updated_at",
+            "id": f"eq.{user.id}",
+            "limit": "1",
+        },
     )
+
+    preferences = await db.request(
+        "GET",
+        "user_preferences",
+        params={
+            "select": "learning_interests,preferred_learning_style",
+            "user_id": f"eq.{user.id}",
+            "limit": "1",
+        },
+    )
+
     return {
         "profile": rows[0] if rows else None,
         "preferences": preferences[0] if preferences else None,
@@ -31,13 +50,16 @@ async def update_profile(
 ):
     if payload.full_name is not None:
         await db.request(
-            "PATCH", "profiles",
+            "PATCH",
+            "profiles",
             params={"id": f"eq.{user.id}"},
             json={"full_name": payload.full_name},
             prefer="return=representation",
         )
+
     await db.request(
-        "POST", "user_preferences",
+        "POST",
+        "user_preferences",
         params={"on_conflict": "user_id"},
         json={
             "user_id": user.id,
@@ -46,4 +68,5 @@ async def update_profile(
         },
         prefer="resolution=merge-duplicates,return=representation",
     )
+
     return {"message": "Profile updated"}
