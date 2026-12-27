@@ -3,6 +3,8 @@ from typing import Annotated
 from pathlib import Path
 from uuid import uuid4
 from urllib.parse import quote
+from uuid import uuid4
+from datetime import datetime, timezone
 
 from fastapi import (
     APIRouter,
@@ -17,7 +19,10 @@ from fastapi import (
 from app.api.dependencies import get_db
 from app.core.auth import AuthenticatedUser, get_current_user
 from app.core.supabase import UserSupabase
-
+from app.services.document_processor import (
+    DocumentProcessingError,
+    process_document,
+)
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 BUCKET_NAME = "Documents"
@@ -28,7 +33,7 @@ ALLOWED_EXTENSIONS = {
     ".docx",
     ".txt",
     ".pptx",
-    ".ppt",
+   
 }
 
 CONTENT_TYPES = {
@@ -198,7 +203,171 @@ async def upload_document(
             "document": rows[0],
         }
 
+    
+
     except Exception:
         # Avoid leaving an untracked file in private storage.
         # Cleanup is handled in the next storage-management stage.
+        raise
+
+
+@router.post("/{document_id}/process")
+async def process_uploaded_document(
+    document_id: str,
+    db: Annotated[UserSupabase, Depends(get_db)],
+    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
+):
+    # 1. Find the document belonging to this user.
+    documents = await db.request(
+        "GET",
+        "documents",
+        params={
+            "select": "id,original_filename,storage_path,processing_status",
+            "id": f"eq.{document_id}",
+            "user_id": f"eq.{user.id}",
+            "limit": "1",
+        },
+    )
+
+    if not documents:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found.",
+        )
+
+    document = documents[0]
+
+    # 2. Create a processing job.
+    job_id = str(uuid4())
+
+    await db.request(
+        "POST",
+        "document_processing_jobs",
+        json={
+            "id": job_id,
+            "user_id": user.id,
+            "document_id": document_id,
+            "job_type": "full_processing",
+            "status": "processing",
+            "progress": 10,
+            "attempts": 1,
+        },
+    )
+
+    try:
+        # 3. Mark document as processing.
+        await db.request(
+            "PATCH",
+            "documents",
+            params={
+                "id": f"eq.{document_id}",
+                "user_id": f"eq.{user.id}",
+            },
+            json={"processing_status": "processing"},
+        )
+
+        # 4. Download the private document.
+        file_content = await db.download_file(
+            bucket=BUCKET_NAME,
+            path=document["storage_path"],
+        )
+
+        # 5. Extract text and create chunks.
+        chunks = process_document(
+            filename=document["original_filename"],
+            file_content=file_content,
+        )
+
+        # 6. Remove previous chunks if this is a retry.
+        await db.request(
+            "DELETE",
+            "document_chunks",
+            params={
+                "document_id": f"eq.{document_id}",
+                "user_id": f"eq.{user.id}",
+            },
+        )
+
+        # 7. Save the new chunks.
+        chunk_records = [
+            {
+                "id": str(uuid4()),
+                "document_id": document_id,
+                "user_id": user.id,
+                **chunk,
+            }
+            for chunk in chunks
+        ]
+
+        await db.request(
+            "POST",
+            "document_chunks",
+            json=chunk_records,
+        )
+
+        # 8. Mark processing as completed.
+        await db.request(
+            "PATCH",
+            "documents",
+            params={
+                "id": f"eq.{document_id}",
+                "user_id": f"eq.{user.id}",
+            },
+            json={"processing_status": "completed"},
+        )
+
+        await db.request(
+            "PATCH",
+            "document_processing_jobs",
+            params={
+                "id": f"eq.{job_id}",
+                "user_id": f"eq.{user.id}",
+            },
+            json={
+                "status": "completed",
+                "progress": 100,
+               "completed_at": datetime.now(timezone.utc).isoformat(),
+                "result_data": {
+                    "chunks_created": len(chunks),
+                },
+            },
+        )
+
+        return {
+            "message": "Document processed successfully.",
+            "document_id": document_id,
+            "chunks_created": len(chunks),
+        }
+
+    except Exception as error:
+        # Mark both records as failed.
+        await db.request(
+            "PATCH",
+            "documents",
+            params={
+                "id": f"eq.{document_id}",
+                "user_id": f"eq.{user.id}",
+            },
+            json={"processing_status": "failed"},
+        )
+
+        await db.request(
+            "PATCH",
+            "document_processing_jobs",
+            params={
+                "id": f"eq.{job_id}",
+                "user_id": f"eq.{user.id}",
+            },
+            json={
+                "status": "failed",
+                "error_message": str(error)[:1000],
+            },
+        )
+
+        if isinstance(error, DocumentProcessingError):
+            raise HTTPException(
+                status_code=422,
+                detail=str(error),
+            )
+
         raise

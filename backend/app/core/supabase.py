@@ -69,8 +69,12 @@ class UserSupabase:
             )
 
             raise HTTPException(
-                status_code=400,
-                detail="The requested data operation could not be completed",
+                 status_code=response.status_code,
+    detail={
+        "message": "Supabase data operation failed",
+        "supabase_error": response.text[:1000],
+        "table": table,
+    },
             )
 
         if not response.content:
@@ -112,4 +116,36 @@ class UserSupabase:
                 detail="Document upload could not be completed",
             )
 
+
         return response.json()
+
+    async def download_file(
+        self,
+        bucket: str,
+        path: str,
+    ) -> bytes:
+        encoded_path = quote(path, safe="/")
+
+        headers = {
+            "apikey": self.headers["apikey"],
+            "Authorization": self.headers["Authorization"],
+        }
+
+        response = await self.client.get(
+            f"{self.base_url}/storage/v1/object/{bucket}/{encoded_path}",
+            headers=headers,
+        )
+
+        if response.status_code >= 400:
+            logger.error(
+                "Storage download failed | Status: %s | Response: %s",
+                response.status_code,
+                response.text[:1000],
+            )
+
+            raise HTTPException(
+                status_code=400,
+                detail="Document could not be retrieved from storage",
+            )
+
+        return response.content
