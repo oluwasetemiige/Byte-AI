@@ -1,0 +1,274 @@
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback & Support · BYTE AI</title>
+  <link rel="stylesheet" href="./css/main.css">
+
+  <style>
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .feedback-form {
+      display: grid;
+      gap: 13px;
+    }
+
+    .feedback-form input,
+    .feedback-form select,
+    .feedback-form textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .feedback-form textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .feedback-form label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .support-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    .support-link:hover {
+      border-color: var(--accent, #8170ff);
+    }
+
+    .feedback-item {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feedback-item:last-child {
+      border-bottom: 0;
+    }
+
+    .feedback-status {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 20px;
+      background: var(--bg);
+      font-size: 11px;
+      text-transform: capitalize;
+    }
+
+    .feedback-message {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    @media(max-width: 760px) {
+      .feedback-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar" data-sidebar>
+    <a class="brand" href="./dashboard.html">
+      <img
+        src="https://jajsrgluwnurrmrcqikx.supabase.co/storage/v1/object/public/brand-assets/byte-logo.png.png"
+        alt="BYTE AI"
+      >
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./dashboard.html">⌂ &nbsp; Dashboard</a>
+      <a href="./library.html">▤ &nbsp; My Library</a>
+      <a href="./notes.html">✎ &nbsp; AI Notes</a>
+      <a href="./flashcards.html">▣ &nbsp; Flashcards</a>
+      <a href="./quizzes.html">✓ &nbsp; Quizzes</a>
+      <a href="./tutor.html">✧ &nbsp; AI Tutor</a>
+      <a href="./audio.html">♫ &nbsp; Audio Learning</a>
+      <a href="./planner.html">▦ &nbsp; Study Planner</a>
+      <a href="./analytics.html">▥ &nbsp; Analytics</a>
+      <a href="./settings.html">⚙ &nbsp; Settings</a>
+      <a class="active" href="./feedback.html">✉ &nbsp; Feedback & Support</a>
+    </nav>
+
+    <div class="side-bottom">
+      <button class="nav" type="button" data-theme-toggle>
+        ◐ &nbsp; Switch theme
+      </button>
+      <button class="nav" type="button" data-logout>
+        ↪ &nbsp; Sign out
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <button
+        class="btn secondary mobile-only"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >☰</button>
+
+      <span class="muted small" data-email></span>
+
+      <div class="top-actions">
+        <button class="btn secondary" type="button" data-theme-toggle>
+          ◐
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <section class="welcome">
+        <p class="muted">WE'RE LISTENING</p>
+        <h1>Feedback & Support</h1>
+        <p class="muted">
+          Help us make BYTE AI better. Share an idea, report a problem
+          or reach out to our support team.
+        </p>
+      </section>
+
+      <div class="feedback-grid">
+
+        <section class="card">
+          <h2>Send us feedback</h2>
+          <p class="muted small">
+            Your feedback helps us improve your learning experience.
+          </p>
+
+          <form class="feedback-form" data-feedback-form>
+
+            <div>
+              <label for="feedback-category">Feedback category</label>
+              <select id="feedback-category" name="category" required>
+                <option value="bug">Report a bug</option>
+                <option value="feature">Suggest a feature</option>
+                <option value="general">General feedback</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="feedback-subject">Subject</label>
+              <input
+                id="feedback-subject"
+                name="subject"
+                maxlength="150"
+                minlength="3"
+                placeholder="What is this about?"
+                required
+              >
+            </div>
+
+            <div>
+              <label for="feedback-message">Your message</label>
+              <textarea
+                id="feedback-message"
+                name="message"
+                minlength="10"
+                maxlength="5000"
+                placeholder="Tell us more..."
+                required
+              ></textarea>
+            </div>
+
+            <button class="btn full" type="submit" data-submit>
+              Submit feedback
+            </button>
+
+            <p
+              class="form-message"
+              data-feedback-message
+              role="status"
+              aria-live="polite"
+            ></p>
+
+          </form>
+        </section>
+
+        <div>
+
+          <section class="card">
+            <h2>Contact support</h2>
+            <p class="muted small">
+              Need direct assistance? Reach out to us.
+            </p>
+
+            <a
+              class="support-link"
+              href="mailto:oluwasetemiige@gmail.com?subject=BYTE%20AI%20Support"
+            >
+              <span>✉</span>
+              <span>
+                <strong>Email support</strong><br>
+                <small class="muted">Send us an email</small>
+              </span>
+            </a>
+
+            <a
+              class="support-link"
+              href="https://wa.me/2348153603287?text=Hello%20BYTE%20AI%20Support"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>☏</span>
+              <span>
+                <strong>WhatsApp support</strong><br>
+                <small class="muted">Chat with our team</small>
+              </span>
+            </a>
+          </section>
+
+          <section class="card" style="margin-top:20px">
+            <h2>My submissions</h2>
+            <p class="muted small">
+              Track feedback you've sent to BYTE AI.
+            </p>
+
+            <div data-feedback-history>
+              <p class="muted small">Loading your submissions...</p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="./js/feedback.js"></script>
+<script type="module" src="./js/navigation.js"></script>
+
+</body>
+</html>

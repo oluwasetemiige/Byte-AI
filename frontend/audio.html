@@ -1,1 +1,231 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Tutor · BYTE AI</title><link rel="stylesheet" href="./css/main.css"></head><body><div class="auth-wrap"><section class="auth-card"><a class="brand" href="./dashboard.html">BYTE<span>AI</span></a><p class="tagline">Learn Smarter. Understand Deeper.</p><h1>AI Tutor</h1><p class="muted">This module is scheduled for a later development phase. It is not active yet.</p><a class="btn full" style="display:block;text-align:center" href="./dashboard.html">Back to dashboard</a></section></div></body></html>
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>Audio Learning | BYTE AI</title>
+  <link rel="stylesheet" href="./css/main.css">
+
+  <style>
+    .audio-page{max-width:1200px;margin:auto}
+    .audio-heading{margin-bottom:26px}
+    .audio-heading h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:8px 0}
+    .audio-heading p,.audio-muted{color:var(--muted);line-height:1.6}
+    .audio-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:20px}
+    .audio-panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;min-width:0}
+    .audio-panel h2{font-size:1.1rem;margin:0 0 8px}
+    .audio-panel p{font-size:.88rem}
+    .audio-field{margin-top:20px}
+    .audio-field label{display:block;font-weight:650;font-size:.87rem;margin-bottom:9px}
+    .audio-field textarea,.audio-field select{width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;outline:none}
+    .audio-field textarea{min-height:230px;resize:vertical;line-height:1.7}
+    .audio-field textarea:focus,.audio-field select:focus{border-color:var(--purple)}
+    .audio-field select option{background:var(--panel);color:var(--text)}
+    .audio-field-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;color:var(--muted);font-size:.78rem}
+    .audio-settings{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .audio-primary,.audio-secondary{padding:12px 17px;border-radius:11px;border:0;font:inherit;font-weight:750;cursor:pointer}
+    .audio-primary{background:linear-gradient(110deg,var(--cyan),var(--purple));color:#07111d}
+    .audio-secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+    .audio-primary:disabled,.audio-secondary:disabled{opacity:.45;cursor:not-allowed}
+    .audio-player{margin-top:20px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
+    .audio-player-top{display:flex;align-items:center;gap:13px}
+    .audio-art{width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--purple) 20%,transparent);display:grid;place-items:center;font-size:1.35rem}
+    .audio-track-title{font-weight:750}
+    .audio-track-subtitle{font-size:.8rem;color:var(--muted);margin-top:4px}
+    .audio-progress{height:7px;background:var(--bg);border-radius:20px;overflow:hidden;margin:20px 0 9px}
+    .audio-progress span{height:100%;width:0;display:block;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .15s}
+    .audio-time{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+    .audio-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:19px}
+    .audio-control{width:43px;height:43px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;cursor:pointer}
+    .audio-control.main{width:53px;height:53px;background:linear-gradient(110deg,var(--cyan),var(--purple));color:#07111d;border:0;font-size:1.2rem}
+    .audio-control:disabled{opacity:.4;cursor:not-allowed}
+    .audio-status{min-height:20px;margin-top:14px;color:var(--muted);font-size:.82rem}
+    .audio-status[data-type="error"]{color:var(--danger)}
+    .audio-status[data-type="success"]{color:var(--cyan)}
+    .audio-benefits{display:grid;gap:17px;margin-top:22px}
+    .audio-benefit{display:flex;gap:12px;align-items:flex-start}
+    .audio-benefit-icon{width:37px;height:37px;flex:0 0 37px;border-radius:11px;background:color-mix(in srgb,var(--purple) 15%,transparent);display:grid;place-items:center}
+    .audio-benefit strong{display:block;font-size:.9rem;margin:1px 0 5px}
+    .audio-benefit span{display:block;color:var(--muted);font-size:.82rem;line-height:1.5}
+    .audio-history{margin-top:20px}
+    .audio-history-list{display:grid;gap:10px;margin-top:15px}
+    .audio-history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+    .audio-history-item strong{font-size:.88rem;display:block}
+    .audio-history-item small{color:var(--muted);display:block;margin-top:5px}
+    .audio-history-empty{color:var(--muted);font-size:.85rem}
+    @media(max-width:850px){.audio-layout{grid-template-columns:1fr}}
+    @media(max-width:520px){.audio-panel{padding:18px}.audio-settings{grid-template-columns:1fr}.audio-controls{gap:9px}}
+  </style>
+</head>
+
+<body class="dashboard-page">
+<div class="app">
+
+  <aside class="sidebar" data-sidebar>
+    <a class="brand" href="./dashboard.html" aria-label="BYTE AI">
+      <img src="https://jajsrgluwnurrmrcqikx.supabase.co/storage/v1/object/public/brand-assets/byte-logo.png.png" alt="BYTE AI logo">
+    </a>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./dashboard.html"><span>⌂</span>Dashboard</a>
+      <a href="./library.html"><span>▤</span>My Library</a>
+      <a href="./notes.html"><span>✎</span>AI Notes</a>
+      <a href="./flashcards.html"><span>▣</span>Flashcards</a>
+      <a href="./quizzes.html"><span>✓</span>Quizzes</a>
+      <a href="./tutor.html"><span>✧</span>AI Tutor</a>
+      <a class="active" href="./audio.html"><span>♫</span>Audio Learning</a>
+      <a href="./planner.html"><span>▦</span>Study Planner</a>
+      <a href="./analytics.html"><span>▥</span>Analytics</a>
+      <a href="./feedback.html"><span>✉</span>Feedback & Support</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="./settings.html"><span>⚙</span>Settings</a>
+      <button type="button" data-theme-toggle><span>◐</span>Switch theme</button>
+      <button type="button" data-logout><span>↪</span>Sign out</button>
+    </div>
+  </aside>
+
+  <button class="sidebar-backdrop" type="button" data-sidebar-backdrop aria-label="Close navigation"></button>
+
+  <main class="dashboard-main">
+    <header class="dashboard-topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle mobile-only" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation">☰</button>
+        <div>
+          <span class="topbar-eyebrow">LEARN BEYOND THE SCREEN</span>
+          <p class="topbar-title">Audio Learning</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="user-email" data-email></span>
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch theme">◐</button>
+      </div>
+    </header>
+
+    <div class="audio-page">
+      <section class="audio-heading">
+        <span class="section-eyebrow">BYTE LEARNING STUDIO</span>
+        <h1>Listen. Learn. Understand.</h1>
+        <p>Turn your study material into an audio learning experience.</p>
+      </section>
+
+      <section class="audio-layout">
+        <div class="audio-panel">
+          <h2>Create an audio lesson</h2>
+          <p class="audio-muted">Paste your notes, a lesson or any study material to listen to it.</p>
+
+          <div class="audio-field">
+            <label for="audio-title">Lesson title</label>
+            <input id="audio-title" type="text" maxlength="100" placeholder="e.g. Introduction to climate science" style="width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit">
+          </div>
+
+          <div class="audio-field">
+            <label for="audio-text">Your study material</label>
+            <textarea id="audio-text" maxlength="12000" placeholder="Paste your study notes or lesson content here..."></textarea>
+            <div class="audio-field-meta">
+              <span>Up to 12,000 characters</span>
+              <span data-character-count>0 / 12,000</span>
+            </div>
+          </div>
+
+          <div class="audio-settings">
+            <div class="audio-field">
+              <label for="audio-voice">Voice</label>
+              <select id="audio-voice">
+                <option value="">Loading available voices...</option>
+              </select>
+            </div>
+
+            <div class="audio-field">
+              <label for="audio-speed">Playback speed</label>
+              <select id="audio-speed">
+                <option value="0.75">0.75×</option>
+                <option value="1" selected>1× Normal</option>
+                <option value="1.25">1.25×</option>
+                <option value="1.5">1.5×</option>
+                <option value="1.75">1.75×</option>
+                <option value="2">2×</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="audio-player">
+            <div class="audio-player-top">
+              <div class="audio-art">♫</div>
+              <div>
+                <div class="audio-track-title" data-track-title>Ready to listen</div>
+                <div class="audio-track-subtitle" data-track-subtitle>Browser text-to-speech player</div>
+              </div>
+            </div>
+
+            <div class="audio-progress">
+              <span data-audio-progress></span>
+            </div>
+
+            <div class="audio-time">
+              <span data-audio-position>0%</span>
+              <span data-audio-duration>Ready</span>
+            </div>
+
+            <div class="audio-controls">
+              <button class="audio-control" type="button" data-audio-stop aria-label="Stop playback" title="Stop">■</button>
+              <button class="audio-control main" type="button" data-audio-play aria-label="Play audio" title="Play">▶</button>
+              <button class="audio-control" type="button" data-audio-pause aria-label="Pause playback" title="Pause">Ⅱ</button>
+            </div>
+          </div>
+
+          <p class="audio-status" data-audio-status role="status" aria-live="polite">Add your study material to get started.</p>
+        </div>
+
+        <aside class="audio-panel">
+          <h2>Your learning companion</h2>
+          <p class="audio-muted">Make your study sessions more flexible with audio.</p>
+
+          <div class="audio-benefits">
+            <div class="audio-benefit">
+              <div class="audio-benefit-icon">♫</div>
+              <div><strong>Listen to your notes</strong><span>Hear your study material read aloud.</span></div>
+            </div>
+            <div class="audio-benefit">
+              <div class="audio-benefit-icon">◷</div>
+              <div><strong>Choose your pace</strong><span>Adjust playback speed to suit your learning style.</span></div>
+            </div>
+            <div class="audio-benefit">
+              <div class="audio-benefit-icon">◎</div>
+              <div><strong>Learn your way</strong><span>Use audio while revising or following along with your notes.</span></div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--panel)">
+            <strong style="font-size:.88rem">About this version</strong>
+            <p class="audio-muted" style="margin:7px 0 0">This version uses your browser's built-in speech engine. Available voices depend on your device and browser. AI-generated audio will be added in a future update.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="audio-panel audio-history">
+        <h2>Recent audio lessons</h2>
+        <p class="audio-muted">Your recent lesson titles are saved on this device.</p>
+        <div class="audio-history-list" data-audio-history>
+          <p class="audio-history-empty">Your audio lessons will appear here.</p>
+        </div>
+      </section>
+
+      <footer class="dashboard-footer">
+        <span>BYTE AI</span>
+        <span>Learn Smarter. Understand Deeper.</span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="./js/audio.js"></script>
+<script type="module" src="./js/navigation.js"></script>
+</body>
+</html>

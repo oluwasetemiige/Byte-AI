@@ -1,1 +1,444 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Study Planner · BYTE AI</title><link rel="stylesheet" href="./css/main.css"></head><body><div class="auth-wrap"><section class="auth-card"><a class="brand" href="./dashboard.html">BYTE<span>AI</span></a><p class="tagline">Learn Smarter. Understand Deeper.</p><h1>Study Planner</h1><p class="muted">This module is scheduled for a later development phase. It is not active yet.</p><a class="btn full" style="display:block;text-align:center" href="./dashboard.html">Back to dashboard</a></section></div></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner | BYTE AI</title>
+  <link rel="stylesheet" href="./css/main.css">
+
+  <style>
+    .planner-content {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .planner-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .planner-header h1 {
+      margin: 0 0 7px;
+      font-size: 27px;
+    }
+
+    .planner-header p,
+    .muted {
+      color: var(--muted, #929bb0);
+    }
+
+    .planner-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .planner-stat,
+    .planner-panel {
+      background: var(--card, #121d30);
+      border: 1px solid var(--border, rgba(255,255,255,.08));
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .planner-stat span {
+      display: block;
+      color: var(--muted, #929bb0);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .planner-stat strong {
+      font-size: 25px;
+    }
+
+    .planner-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, .85fr) minmax(0, 1.5fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .planner-panel h2 {
+      font-size: 17px;
+      margin: 0 0 18px;
+    }
+
+    .planner-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .planner-form label {
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--muted, #929bb0);
+    }
+
+    .planner-form input,
+    .planner-form select,
+    .planner-form textarea,
+    .planner-filters select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border, rgba(255,255,255,.12));
+      border-radius: 9px;
+      background: var(--panel, #0d1424);
+      color: var(--text, #fff);
+      font: inherit;
+      outline: none;
+    }
+
+    .planner-form textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .planner-form input:focus,
+    .planner-form select:focus,
+    .planner-form textarea:focus {
+      border-color: #8b75f5;
+    }
+
+    .planner-submit {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px;
+      background: #7864e9;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .planner-submit:hover {
+      background: #6953db;
+    }
+
+    .planner-progress {
+      margin-top: 20px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--panel, #0d1424);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #8b75f5;
+      border-radius: 20px;
+      transition: width .2s ease;
+    }
+
+    .planner-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .planner-list-header h2 {
+      margin: 0;
+    }
+
+    .planner-filters select {
+      width: auto;
+      min-width: 135px;
+      padding: 9px 12px;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 16px;
+      border: 1px solid var(--border, rgba(255,255,255,.08));
+      border-radius: 12px;
+      background: var(--panel, #0d1424);
+    }
+
+    .task-check {
+      width: 19px;
+      height: 19px;
+      margin-top: 3px;
+      accent-color: #8b75f5;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-title {
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .task-item.completed .task-title {
+      text-decoration: line-through;
+      opacity: .55;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted, #929bb0);
+    }
+
+    .task-description {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted, #929bb0);
+      overflow-wrap: anywhere;
+    }
+
+    .task-tag {
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      background: rgba(139,117,245,.13);
+      color: #aa9bff;
+    }
+
+    .priority-high {
+      color: #ff8b8b;
+      background: rgba(255,80,80,.12);
+    }
+
+    .priority-medium {
+      color: #f4c46b;
+      background: rgba(244,196,107,.12);
+    }
+
+    .priority-low {
+      color: #70d6a0;
+      background: rgba(112,214,160,.12);
+    }
+
+    .task-delete {
+      border: 0;
+      background: transparent;
+      color: #ef8585;
+      cursor: pointer;
+      padding: 5px;
+      font-size: 17px;
+    }
+
+    .empty-tasks {
+      text-align: center;
+      padding: 45px 15px;
+      color: var(--muted, #929bb0);
+    }
+
+    .empty-tasks strong {
+      display: block;
+      color: var(--text, #fff);
+      margin-bottom: 7px;
+    }
+
+    @media(max-width: 850px) {
+      .planner-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .planner-content {
+        padding: 18px 14px;
+      }
+
+      .planner-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .planner-stat {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span>BYTE</span> AI
+      </div>
+
+      <nav class="nav">
+        <a href="./dashboard.html">Dashboard</a>
+        <a href="./library.html">My Library</a>
+        <a href="./notes.html">AI Notes</a>
+        <a href="./flashcards.html">Flashcards</a>
+        <a href="./quizzes.html">Quizzes</a>
+        <a href="./tutor.html">AI Tutor</a>
+        <a href="./audio.html">Audio Learning</a>
+        <a href="./planner.html" class="active">Study Planner</a>
+        <a href="./analytics.html">Analytics</a>
+        <a href="./feedback.html">Feedback & Support</a>
+      </nav>
+
+      <div class="side-bottom">
+        <a href="./settings.html">Settings</a>
+        <button data-logout type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div>
+          <button data-menu-toggle type="button" aria-label="Toggle menu">☰</button>
+          <span>Study Planner</span>
+        </div>
+        <div>
+          <button data-theme-toggle type="button" aria-label="Toggle theme">◐</button>
+          <span data-email></span>
+        </div>
+      </header>
+
+      <section class="planner-content">
+        <div class="planner-header">
+          <div>
+            <h1>Study Planner</h1>
+            <p>Organise your learning, stay focused and hit your study goals.</p>
+          </div>
+        </div>
+
+        <div class="planner-stats">
+          <div class="planner-stat">
+            <span>Total tasks</span>
+            <strong id="totalTasks">0</strong>
+          </div>
+
+          <div class="planner-stat">
+            <span>Completed</span>
+            <strong id="completedTasks">0</strong>
+          </div>
+
+          <div class="planner-stat">
+            <span>Pending</span>
+            <strong id="pendingTasks">0</strong>
+          </div>
+        </div>
+
+        <div class="planner-layout">
+          <section class="planner-panel">
+            <h2>Create a study task</h2>
+
+            <form id="taskForm" class="planner-form">
+              <label>
+                Task title
+                <input
+                  id="taskTitle"
+                  type="text"
+                  maxlength="100"
+                  placeholder="e.g. Revise atmospheric chemistry"
+                  required
+                >
+              </label>
+
+              <label>
+                Subject
+                <input
+                  id="taskSubject"
+                  type="text"
+                  maxlength="60"
+                  placeholder="e.g. Chemistry"
+                >
+              </label>
+
+              <label>
+                Description
+                <textarea
+                  id="taskDescription"
+                  maxlength="500"
+                  placeholder="What do you need to study?"
+                ></textarea>
+              </label>
+
+              <label>
+                Deadline
+                <input id="taskDeadline" type="date">
+              </label>
+
+              <label>
+                Priority
+                <select id="taskPriority">
+                  <option value="low">Low priority</option>
+                  <option value="medium" selected>Medium priority</option>
+                  <option value="high">High priority</option>
+                </select>
+              </label>
+
+              <button class="planner-submit" type="submit">
+                + Add study task
+              </button>
+            </form>
+
+            <div class="planner-progress">
+              <div style="display:flex;justify-content:space-between;gap:10px;">
+                <strong>Overall progress</strong>
+                <span id="progressPercent">0%</span>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="planner-panel">
+            <div class="planner-list-header">
+              <h2>Your study tasks</h2>
+
+              <div class="planner-filters">
+                <select id="taskFilter" aria-label="Filter tasks">
+                  <option value="all">All tasks</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="task-list" id="taskList">
+              <div class="empty-tasks">
+                Loading your tasks...
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/planner.js"></script>
+  <script type="module" src="./js/navigation.js"></script>
+</body>
+</html>

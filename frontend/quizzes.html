@@ -1,1 +1,238 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quizzes · BYTE AI</title><link rel="stylesheet" href="./css/main.css"></head><body><div class="auth-wrap"><section class="auth-card"><a class="brand" href="./dashboard.html">BYTE<span>AI</span></a><p class="tagline">Learn Smarter. Understand Deeper.</p><h1>Quizzes</h1><p class="muted">This module is scheduled for a later development phase. It is not active yet.</p><a class="btn full" style="display:block;text-align:center" href="./dashboard.html">Back to dashboard</a></section></div></body></html>
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>Quizzes | BYTE AI</title>
+  <link rel="stylesheet" href="./css/main.css">
+
+  <style>
+    .quiz-page{max-width:1200px;margin:auto}
+    .quiz-heading{margin-bottom:28px}
+    .quiz-heading h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:8px 0}
+    .quiz-heading p{color:var(--muted);margin:0}
+    .quiz-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:20px}
+    .quiz-panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;min-width:0}
+    .quiz-panel h2{margin:0 0 8px;font-size:1.12rem}
+    .quiz-muted{color:var(--muted);font-size:.9rem;line-height:1.6}
+    .quiz-form{display:grid;gap:17px;margin-top:22px}
+    .quiz-form label{display:block;margin:0 0 8px;font-size:.86rem;font-weight:650}
+    .quiz-form input,.quiz-form select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:13px 14px;outline:none}
+    .quiz-form input:focus,.quiz-form select:focus{border-color:var(--purple)}
+    .quiz-form select option{background:var(--panel);color:var(--text)}
+    .quiz-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .quiz-primary,.quiz-secondary{border:0;border-radius:11px;padding:13px 17px;font:inherit;font-weight:750;cursor:pointer}
+    .quiz-primary{background:linear-gradient(110deg,var(--cyan),var(--purple));color:#07111d}
+    .quiz-secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+    .quiz-primary:disabled{opacity:.55;cursor:not-allowed}
+    .quiz-status{min-height:22px;color:var(--muted);font-size:.88rem;margin:0}
+    .quiz-status[data-type="error"]{color:var(--danger)}
+    .quiz-status[data-type="success"]{color:var(--cyan)}
+    .quiz-feature-list{display:grid;gap:15px;margin-top:22px}
+    .quiz-feature{display:flex;gap:12px;align-items:flex-start}
+    .quiz-feature-icon{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:color-mix(in srgb,var(--purple) 15%,transparent);display:grid;place-items:center;color:var(--text)}
+    .quiz-feature strong{display:block;font-size:.9rem;margin:1px 0 4px}
+    .quiz-feature span{display:block;color:var(--muted);font-size:.82rem;line-height:1.5}
+    .quiz-history{margin-top:22px}
+    .quiz-history-list{display:grid;gap:10px;margin-top:15px}
+    .quiz-history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+    .quiz-history-item strong{display:block;font-size:.88rem}
+    .quiz-history-item small{display:block;color:var(--muted);margin-top:5px}
+    .quiz-history-score{font-weight:800;color:var(--cyan);white-space:nowrap}
+    .quiz-empty{color:var(--muted);font-size:.88rem;padding:14px 0}
+    .quiz-workspace{display:none}
+    .quiz-workspace.is-visible{display:block}
+    .quiz-progress-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem;margin-bottom:10px}
+    .quiz-progress{height:7px;background:var(--bg);border-radius:20px;overflow:hidden;margin-bottom:25px}
+    .quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .2s}
+    .quiz-question{font-size:1.2rem;line-height:1.5;margin:0 0 20px}
+    .quiz-options{display:grid;gap:11px}
+    .quiz-option{width:100%;text-align:left;padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer;display:flex;gap:12px;align-items:center}
+    .quiz-option:hover{border-color:var(--purple)}
+    .quiz-option.selected{border-color:var(--purple);background:color-mix(in srgb,var(--purple) 12%,var(--panel))}
+    .quiz-option.correct{border-color:#25b887;background:color-mix(in srgb,#25b887 12%,var(--panel))}
+    .quiz-option.incorrect{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,var(--panel))}
+    .quiz-option:disabled{cursor:default}
+    .quiz-option-letter{width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:var(--card);display:grid;place-items:center;font-size:.8rem;font-weight:800}
+    .quiz-explanation{display:none;margin-top:18px;padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--panel);line-height:1.6;font-size:.9rem}
+    .quiz-explanation.is-visible{display:block}
+    .quiz-explanation strong{display:block;margin-bottom:5px}
+    .quiz-controls{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+    .quiz-result{text-align:center;padding:22px 0}
+    .quiz-result-score{font-size:3rem;font-weight:850;letter-spacing:-.06em;margin:15px 0 5px}
+    .quiz-result-message{color:var(--muted);margin-bottom:24px}
+    .quiz-result-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+    .quiz-result-stat{padding:15px 8px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+    .quiz-result-stat strong{display:block;font-size:1.35rem}
+    .quiz-result-stat span{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+    .quiz-hidden{display:none!important}
+    @media(max-width:850px){.quiz-layout{grid-template-columns:1fr}}
+    @media(max-width:520px){.quiz-panel{padding:18px}.quiz-form-grid{grid-template-columns:1fr}.quiz-controls{flex-direction:column}.quiz-controls button{width:100%}.quiz-result-breakdown{gap:7px}.quiz-result-stat{padding:12px 5px}}
+  </style>
+</head>
+
+<body class="dashboard-page">
+<div class="app">
+
+  <aside class="sidebar" data-sidebar>
+    <a class="brand" href="./dashboard.html" aria-label="BYTE AI">
+      <img src="https://jajsrgluwnurrmrcqikx.supabase.co/storage/v1/object/public/brand-assets/byte-logo.png.png" alt="BYTE AI logo">
+    </a>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./dashboard.html"><span>⌂</span>Dashboard</a>
+      <a href="./library.html"><span>▤</span>My Library</a>
+      <a href="./notes.html"><span>✎</span>AI Notes</a>
+      <a href="./flashcards.html"><span>▣</span>Flashcards</a>
+      <a class="active" href="./quizzes.html"><span>✓</span>Quizzes</a>
+      <a href="./tutor.html"><span>✧</span>AI Tutor</a>
+      <a href="./audio.html"><span>♫</span>Audio Learning</a>
+      <a href="./planner.html"><span>▦</span>Study Planner</a>
+      <a href="./analytics.html"><span>▥</span>Analytics</a>
+      <a href="./feedback.html"><span>✉</span>Feedback & Support</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="./settings.html"><span>⚙</span>Settings</a>
+      <button type="button" data-theme-toggle><span>◐</span>Switch theme</button>
+      <button type="button" data-logout><span>↪</span>Sign out</button>
+    </div>
+  </aside>
+
+  <button class="sidebar-backdrop" type="button" data-sidebar-backdrop aria-label="Close navigation"></button>
+
+  <main class="dashboard-main">
+    <header class="dashboard-topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle mobile-only" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation">☰</button>
+        <div>
+          <span class="topbar-eyebrow">TEST YOUR UNDERSTANDING</span>
+          <p class="topbar-title">Quizzes</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="user-email" data-email></span>
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch theme">◐</button>
+      </div>
+    </header>
+
+    <div class="quiz-page">
+      <section class="quiz-heading">
+        <span class="section-eyebrow">BYTE INTELLIGENCE ENGINE</span>
+        <h1>Turn what you learn into progress.</h1>
+        <p>Create a quiz, challenge your understanding and learn from every answer.</p>
+      </section>
+
+      <section class="quiz-layout" data-quiz-builder>
+        <div class="quiz-panel">
+          <h2>Create a new quiz</h2>
+          <p class="quiz-muted">Choose a topic and BYTE AI will prepare questions for you.</p>
+
+          <form class="quiz-form" data-quiz-form>
+            <div>
+              <label for="quiz-topic">What do you want to be tested on?</label>
+              <input id="quiz-topic" name="topic" maxlength="180" placeholder="e.g. Introduction to climate science" required>
+            </div>
+
+            <div class="quiz-form-grid">
+              <div>
+                <label for="quiz-count">Number of questions</label>
+                <select id="quiz-count" name="count">
+                  <option value="5">5 questions</option>
+                  <option value="10" selected>10 questions</option>
+                  <option value="15">15 questions</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="quiz-difficulty">Difficulty</label>
+                <select id="quiz-difficulty" name="difficulty">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate" selected>Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="quiz-primary" type="submit" data-quiz-generate>✦ Generate my quiz</button>
+            <p class="quiz-status" data-quiz-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <aside class="quiz-panel">
+          <h2>Learn as you practise</h2>
+          <p class="quiz-muted">Every quiz is designed to help you identify what you understand and what needs more attention.</p>
+
+          <div class="quiz-feature-list">
+            <div class="quiz-feature">
+              <div class="quiz-feature-icon">✦</div>
+              <div><strong>AI-generated questions</strong><span>Build a quiz around the topic you're studying.</span></div>
+            </div>
+            <div class="quiz-feature">
+              <div class="quiz-feature-icon">✓</div>
+              <div><strong>Instant feedback</strong><span>See the correct answer and understand why.</span></div>
+            </div>
+            <div class="quiz-feature">
+              <div class="quiz-feature-icon">▥</div>
+              <div><strong>Track your attempts</strong><span>Review your recent scores on this device.</span></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="quiz-panel quiz-workspace" data-quiz-workspace style="margin-top:20px">
+        <div class="quiz-progress-row">
+          <span data-quiz-topic-label>Quiz</span>
+          <span data-quiz-progress-label>Question 1 of 10</span>
+        </div>
+        <div class="quiz-progress"><span data-quiz-progress></span></div>
+
+        <div data-quiz-question-area>
+          <h2 class="quiz-question" data-quiz-question></h2>
+          <div class="quiz-options" data-quiz-options></div>
+          <div class="quiz-explanation" data-quiz-explanation></div>
+          <div class="quiz-controls">
+            <button class="quiz-secondary" type="button" data-quiz-exit>Exit quiz</button>
+            <button class="quiz-primary" type="button" data-quiz-next disabled>Check answer</button>
+          </div>
+        </div>
+
+        <div class="quiz-result quiz-hidden" data-quiz-result>
+          <span class="section-eyebrow">QUIZ COMPLETED</span>
+          <h2>Your result</h2>
+          <div class="quiz-result-score" data-result-score>0%</div>
+          <p class="quiz-result-message" data-result-message></p>
+          <div class="quiz-result-breakdown">
+            <div class="quiz-result-stat"><strong data-result-correct>0</strong><span>Correct</span></div>
+            <div class="quiz-result-stat"><strong data-result-wrong>0</strong><span>Incorrect</span></div>
+            <div class="quiz-result-stat"><strong data-result-total>0</strong><span>Total</span></div>
+          </div>
+          <button class="quiz-primary" type="button" data-quiz-again>Create another quiz</button>
+        </div>
+      </section>
+
+      <section class="quiz-panel quiz-history" data-quiz-history-panel>
+        <h2>Recent quizzes</h2>
+        <p class="quiz-muted">Your recent attempts are saved locally in this browser.</p>
+        <div class="quiz-history-list" data-quiz-history>
+          <p class="quiz-empty">Your completed quizzes will appear here.</p>
+        </div>
+      </section>
+
+      <footer class="dashboard-footer">
+        <span>BYTE AI</span>
+        <span>Learn Smarter. Understand Deeper.</span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="./js/quizzes.js"></script>
+<script type="module" src="./js/navigation.js"></script>
+</body>
+</html>
