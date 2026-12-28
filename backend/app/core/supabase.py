@@ -97,12 +97,23 @@ class UserSupabase:
             "Content-Type": content_type,
             "x-upsert": "false",
         }
+        logger.info(
+    "Starting Storage upload | Bucket: %s | Path: %s | Size: %s bytes | Content-Type: %s",
+    bucket,
+    path,
+    len(content),
+    content_type,
+)
 
         response = await self.client.post(
             f"{self.base_url}/storage/v1/object/{bucket}/{encoded_path}",
             headers=headers,
             content=content,
         )
+        logger.info(
+    "Storage upload response | Status: %s",
+    response.status_code,
+)
 
         if response.status_code >= 400:
             logger.error(
