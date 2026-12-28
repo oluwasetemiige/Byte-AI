@@ -1,0 +1,363 @@
+
+.premium-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.premium-page .sidebar-brand img {
+    width: 145px;
+    height: 42px;
+    object-fit: contain;
+    display: block;
+}
+
+.premium-hero {
+    padding: 72px 32px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        rgba(124, 92, 255, 0.12),
+        rgba(80, 120, 255, 0.05)
+    );
+}
+
+.premium-eyebrow,
+.section-heading > span {
+    color: #8b75ff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.premium-hero h1 {
+    max-width: 700px;
+    margin: 20px auto;
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.12;
+    color: var(--text);
+}
+
+.premium-hero h1 span {
+    display: block;
+    color: #8b75ff;
+}
+
+.premium-hero > p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.premium-primary-btn,
+.plan-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.premium-primary-btn,
+.primary-btn {
+    background: #7657ef;
+    color: white;
+    border: 1px solid #7657ef;
+}
+
+.hero-note {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.premium-section {
+    margin-top: 76px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    color: var(--text);
+    font-size: clamp(25px, 3vw, 34px);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.benefit-card,
+.pricing-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.benefit-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: #967dff;
+    background: rgba(124, 92, 255, 0.13);
+    font-size: 22px;
+}
+
+.benefit-card h3 {
+    color: var(--text);
+    margin: 20px 0 10px;
+    font-size: 16px;
+}
+
+.benefit-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.pricing-card {
+    padding: 30px;
+}
+
+.premium-pricing-card {
+    border-color: #8063f5;
+    box-shadow: 0 0 0 1px rgba(128, 99, 245, 0.12);
+}
+
+.popular-label {
+    position: absolute;
+    top: -13px;
+    right: 24px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #7657ef;
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.plan-header h3 {
+    color: var(--text);
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.plan-header p,
+.premium-price-description {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 28px 0;
+}
+
+.plan-price strong {
+    color: var(--text);
+    font-size: 38px;
+}
+
+.plan-price span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.plan-btn {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.plan-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+}
+
+.pricing-card h4 {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    display: grid;
+    gap: 14px;
+}
+
+.feature-list li {
+    position: relative;
+    padding-left: 25px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.feature-list li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+}
+
+.feature-list .included {
+    color: var(--text);
+}
+
+.feature-list .included::before {
+    content: "✓";
+    color: #22a879;
+}
+
+.feature-list .excluded {
+    color: var(--muted);
+    opacity: 0.75;
+}
+
+.feature-list .excluded::before {
+    content: "×";
+    color: #dc6262;
+}
+
+.payment-note {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.comparison-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+    background: var(--card);
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 17px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+}
+
+.comparison-table th {
+    color: #947bff;
+    font-weight: 800;
+}
+
+.comparison-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.faq-section details {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+}
+
+.faq-section summary {
+    cursor: pointer;
+    color: var(--text);
+    font-weight: 650;
+}
+
+.faq-section details p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.premium-footer {
+    margin-top: 80px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.premium-footer a {
+    color: #927aff;
+    text-decoration: none;
+}
+
+@media (max-width: 950px) {
+    .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .premium-content {
+        padding: 18px;
+    }
+
+    .premium-hero {
+        padding: 48px 20px;
+    }
+
+    .pricing-grid,
+    .benefit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .premium-section {
+        margin-top: 55px;
+    }
+
+    .pricing-card {
+        padding: 23px;
+    }
+
+    .premium-footer {
+        flex-direction: column;
+    }
+}

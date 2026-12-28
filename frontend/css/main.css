@@ -5324,3 +5324,204 @@ textarea:focus {
     flex-wrap: wrap;
   }
 }
+
+
+/* =================================
+   BYTE AI — ACCOUNT PROFILE MENU
+================================= */
+
+.byte-profile {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    z-index: 30;
+}
+
+.byte-profile-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 5px 10px 5px 6px;
+    border: 1px solid var(--dash-border, var(--border));
+    border-radius: 12px;
+    background: var(--dash-panel, var(--card));
+    color: var(--dash-text, var(--text));
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s ease;
+}
+
+.byte-profile-trigger:hover,
+.byte-profile.is-open .byte-profile-trigger {
+    border-color: #8175e8;
+}
+
+.byte-avatar {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #7668e8, #4b65c8);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.byte-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.byte-profile-trigger-copy {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+.byte-profile-trigger-copy strong {
+    max-width: 145px;
+    overflow: hidden;
+    color: var(--dash-text, var(--text));
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.byte-profile-trigger-copy small {
+    color: var(--dash-muted, var(--muted));
+    font-size: 10px;
+}
+
+.byte-profile-chevron {
+    color: var(--dash-muted, var(--muted));
+    font-size: 15px;
+}
+
+.byte-profile-menu {
+    position: absolute;
+    top: calc(100% + 11px);
+    right: 0;
+    width: min(310px, calc(100vw - 28px));
+    padding: 12px;
+    border: 1px solid var(--dash-border, var(--border));
+    border-radius: 16px;
+    background: var(--dash-panel, var(--card));
+    color: var(--dash-text, var(--text));
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+.byte-profile-menu[hidden] {
+    display: none;
+}
+
+.byte-profile-summary {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 7px 6px 14px;
+}
+
+.byte-avatar-large {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    font-size: 14px;
+}
+
+.byte-profile-identity {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.byte-profile-identity strong {
+    overflow: hidden;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.byte-profile-identity span {
+    overflow: hidden;
+    color: var(--dash-muted, var(--muted));
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.byte-profile-plan {
+    display: grid;
+    gap: 6px;
+    padding: 13px;
+    margin-bottom: 8px;
+    border: 1px solid var(--dash-border, var(--border));
+    border-radius: 12px;
+    background: var(--dash-card, var(--card));
+}
+
+.byte-profile-plan-label {
+    color: var(--dash-muted, var(--muted));
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.byte-profile-plan strong {
+    font-size: 13px;
+}
+
+.byte-profile-plan-description {
+    color: var(--dash-muted, var(--muted));
+    font-size: 10px;
+}
+
+.byte-profile-upgrade {
+    width: fit-content;
+    margin-top: 4px;
+    color: #9b8cff;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.byte-profile-link {
+    display: block;
+    width: 100%;
+    padding: 11px 10px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--dash-text, var(--text));
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.byte-profile-link:hover {
+    background: var(--dash-card, var(--card));
+}
+
+.byte-profile-signout {
+    color: #e47b87;
+}
+
+@media (max-width: 560px) {
+    .byte-profile-trigger {
+        gap: 7px;
+        padding-right: 7px;
+    }
+
+    .byte-profile-trigger-copy,
+    .byte-profile-chevron {
+        display: none;
+    }
+}
+
