@@ -16,7 +16,6 @@ if (session) {
   document.querySelector("[data-email]").textContent =
     session.user.email || "";
 
-  // LOAD PROFILE AND FOLDERS
   try {
     const [profileData, folders] = await Promise.all([
       apiRequest("/profile"),
@@ -31,6 +30,7 @@ if (session) {
     }
 
     renderFolders(folders);
+
   } catch (error) {
     document.querySelector("[data-dashboard-error]").textContent =
       error.message;
@@ -96,8 +96,10 @@ document.querySelector("[data-folder-form]")?.addEventListener(
       status.textContent = "Folder created successfully.";
 
       renderFolders(await apiRequest("/folders"));
+
     } catch (error) {
       status.textContent = error.message;
+
     } finally {
       button.disabled = false;
     }
@@ -119,6 +121,7 @@ uploadInput?.addEventListener("change", async () => {
   if (!file) return;
 
   const allowedExtensions = [".pdf", ".docx", ".txt", ".pptx"];
+
   const extension = file.name
     .slice(file.name.lastIndexOf("."))
     .toLowerCase();
@@ -147,22 +150,58 @@ uploadInput?.addEventListener("change", async () => {
   uploadButton.disabled = true;
   uploadStatus.textContent = `Uploading ${file.name}...`;
 
+  let uploadedDocument;
+
   try {
+    // UPLOAD DOCUMENT
     const result = await apiRequest("/documents/upload", {
       method: "POST",
       body: formData
     });
 
-    uploadStatus.textContent =
-      result.message || "Document uploaded successfully.";
+    uploadedDocument = result.document;
 
-    console.log("Uploaded document:", result.document);
+    if (!uploadedDocument?.id) {
+      throw new Error(
+        "Upload succeeded, but the document ID was not returned."
+      );
+    }
+
+    uploadStatus.textContent =
+      `${file.name} uploaded. Preparing document processing...`;
 
   } catch (error) {
     uploadStatus.textContent =
       `Upload failed: ${error.message}`;
 
     console.error("Document upload error:", error);
+
+    uploadButton.disabled = false;
+    uploadInput.value = "";
+    return;
+  }
+
+  try {
+    // PROCESS DOCUMENT
+    uploadStatus.textContent =
+      `Reading ${file.name}...`;
+
+    await apiRequest(
+      `/documents/${encodeURIComponent(uploadedDocument.id)}/process`,
+      {
+        method: "POST"
+      }
+    );
+
+    // CLEAN SUCCESS MESSAGE
+    uploadStatus.textContent =
+      `${file.name} uploaded and processed successfully.`;
+
+  } catch (error) {
+    uploadStatus.textContent =
+      `${file.name} was uploaded, but processing failed: ${error.message}`;
+
+    console.error("Document processing error:", error);
 
   } finally {
     uploadButton.disabled = false;

@@ -1,10 +1,9 @@
 
-from typing import Annotated
-from pathlib import Path
-from uuid import uuid4
-from urllib.parse import quote
-from uuid import uuid4
+import logging
 from datetime import datetime, timezone
+from pathlib import Path
+from typing import Annotated
+from uuid import uuid4
 
 from fastapi import (
     APIRouter,
@@ -23,7 +22,10 @@ from app.services.document_processor import (
     DocumentProcessingError,
     process_document,
 )
+
 router = APIRouter(prefix="/documents", tags=["documents"])
+
+logger = logging.getLogger(__name__)
 
 BUCKET_NAME = "Documents"
 MAX_FILE_SIZE = 25 * 1024 * 1024
@@ -33,7 +35,6 @@ ALLOWED_EXTENSIONS = {
     ".docx",
     ".txt",
     ".pptx",
-   
 }
 
 CONTENT_TYPES = {
@@ -198,16 +199,22 @@ async def upload_document(
                 detail="Document record was not created",
             )
 
+        logger.info(
+            "Document uploaded | Filename: %s | Size: %s bytes",
+            original_filename,
+            len(content),
+        )
+
         return {
             "message": "Document uploaded successfully",
             "document": rows[0],
         }
 
-    
-
     except Exception:
-        # Avoid leaving an untracked file in private storage.
-        # Cleanup is handled in the next storage-management stage.
+        logger.exception(
+            "Failed to create document record | Filename: %s",
+            original_filename,
+        )
         raise
 
 
@@ -236,6 +243,12 @@ async def process_uploaded_document(
         )
 
     document = documents[0]
+    filename = document["original_filename"]
+
+    logger.info(
+        "Document processing started | Filename: %s",
+        filename,
+    )
 
     # 2. Create a processing job.
     job_id = str(uuid4())
@@ -274,8 +287,15 @@ async def process_uploaded_document(
 
         # 5. Extract text and create chunks.
         chunks = process_document(
-            filename=document["original_filename"],
+            filename=filename,
             file_content=file_content,
+        )
+
+        # LOG PROCESSING RESULTS IN BACKEND.
+        logger.info(
+            "Document processing completed | Filename: %s | Chunks created: %s",
+            filename,
+            len(chunks),
         )
 
         # 6. Remove previous chunks if this is a retry.
@@ -326,7 +346,7 @@ async def process_uploaded_document(
             json={
                 "status": "completed",
                 "progress": 100,
-               "completed_at": datetime.now(timezone.utc).isoformat(),
+                "completed_at": datetime.now(timezone.utc).isoformat(),
                 "result_data": {
                     "chunks_created": len(chunks),
                 },
@@ -340,6 +360,11 @@ async def process_uploaded_document(
         }
 
     except Exception as error:
+        logger.exception(
+            "Document processing failed | Filename: %s",
+            filename,
+        )
+
         # Mark both records as failed.
         await db.request(
             "PATCH",

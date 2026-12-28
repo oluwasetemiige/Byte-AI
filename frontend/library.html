@@ -1,1 +1,138 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Library · BYTE AI</title><link rel="stylesheet" href="./css/main.css"></head><body><div class="auth-wrap"><section class="auth-card"><a class="brand" href="./dashboard.html">BYTE<span>AI</span></a><p class="tagline">Learn Smarter. Understand Deeper.</p><h1>My Library</h1><p class="muted">This module is scheduled for a later development phase. It is not active yet.</p><a class="btn full" style="display:block;text-align:center" href="./dashboard.html">Back to dashboard</a></section></div></body></html>
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Library · BYTE AI</title>
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" data-sidebar>
+    <a class="brand" href="./dashboard.html">
+      BYTE<span>AI</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./dashboard.html">⌂ &nbsp; Dashboard</a>
+      <a class="active" href="./library.html">▤ &nbsp; My Library</a>
+      <a href="./notes.html">✎ &nbsp; AI Notes</a>
+      <a href="./flashcards.html">▣ &nbsp; Flashcards</a>
+      <a href="./quizzes.html">✓ &nbsp; Quizzes</a>
+      <a href="./tutor.html">✧ &nbsp; AI Tutor</a>
+      <a href="./audio.html">♫ &nbsp; Audio Learning</a>
+      <a href="./planner.html">▦ &nbsp; Study Planner</a>
+      <a href="./analytics.html">▥ &nbsp; Analytics</a>
+      <a href="./settings.html">⚙ &nbsp; Settings</a>
+    </nav>
+
+    <div class="side-bottom">
+      <button class="nav" data-theme-toggle>
+        ◐ &nbsp; Switch theme
+      </button>
+
+      <button class="nav" data-logout>
+        ↪ &nbsp; Sign out
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <div class="topbar">
+      <button
+        class="btn secondary mobile-only"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >☰</button>
+
+      <span class="muted small" data-email></span>
+
+      <div class="top-actions">
+        <button class="btn secondary" data-theme-toggle>
+          ◐
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- HEADER -->
+      <section class="welcome">
+        <p class="muted">YOUR PERSONAL KNOWLEDGE SPACE</p>
+        <h1>My Library</h1>
+        <p class="muted">
+          All your uploaded learning materials, organized in one place.
+        </p>
+      </section>
+
+      <!-- LIBRARY SUMMARY -->
+      <section class="grid">
+
+        <div class="card">
+          <p class="muted small">Total Documents</p>
+          <div class="stat-value" data-total-documents>0</div>
+        </div>
+
+        <div class="card">
+          <p class="muted small">Processed</p>
+          <div class="stat-value" data-processed-documents>0</div>
+        </div>
+
+        <div class="card">
+          <p class="muted small">Processing</p>
+          <div class="stat-value" data-pending-documents>0</div>
+        </div>
+
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section class="section">
+
+        <div class="lessons-heading">
+          <h2>Your Documents</h2>
+
+          <a class="btn secondary" href="./dashboard.html">
+            + Upload Document
+          </a>
+        </div>
+
+        <p
+          class="form-message"
+          data-library-status
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <p
+          class="error-text small"
+          data-library-error
+          role="alert"
+        ></p>
+
+        <div class="card" style="margin-top:18px;">
+
+          <div data-document-list>
+            <p class="muted">Loading your documents...</p>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="./js/library.js"></script>
+<script type="module" src="./js/navigation.js"></script>
+
+</body>
+</html>
