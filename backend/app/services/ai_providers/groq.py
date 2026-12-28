@@ -53,7 +53,27 @@ class GroqProvider(BaseAIProvider):
                 json=payload,
             )
 
-            response.raise_for_status()
+            # Display Groq's actual error instead of a generic HTTP error.
+            if response.is_error:
+                try:
+                    error_data = response.json()
+                    error_info = error_data.get("error", {})
+
+                    if isinstance(error_info, dict):
+                        error_message = error_info.get(
+                            "message", response.text
+                        )
+                    else:
+                        error_message = str(error_info)
+
+                except Exception:
+                    error_message = response.text
+
+                raise RuntimeError(
+                    f"Groq API returned HTTP {response.status_code}: "
+                    f"{error_message}"
+                )
+
             data = response.json()
 
         choices = data.get("choices", [])
@@ -61,17 +81,16 @@ class GroqProvider(BaseAIProvider):
         if not choices:
             raise RuntimeError("Groq returned an empty response.")
 
-        generated_text = (
-            choices[0].get("message", {}).get("content") or ""
-        ).strip()
+        message = choices[0].get("message", {})
+        generated_text = message.get("content", "")
 
-        if not generated_text:
-            raise RuntimeError("Groq returned no text.")
+        if not generated_text or not generated_text.strip():
+            raise RuntimeError("Groq returned no generated text.")
 
         usage = data.get("usage", {})
 
         return AIResponse(
-            text=generated_text,
+            text=generated_text.strip(),
             provider=self.provider_name,
             model=self.model,
             input_tokens=usage.get("prompt_tokens"),

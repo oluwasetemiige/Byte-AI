@@ -22,9 +22,9 @@ class Settings(BaseSettings):
     groq_api_key: str | None = None
 
     # AI Provider Models
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     openai_model: str = "gpt-4.1-mini"
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
 
     # AI Configuration
     ai_timeout: int = 60

@@ -8,7 +8,10 @@ from .base import BaseAIProvider, AIResponse
 class GeminiProvider(BaseAIProvider):
     provider_name = "gemini"
 
-    API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    API_URL = (
+        "https://generativelanguage.googleapis.com/v1beta/"
+        "models/{model}:generateContent"
+    )
 
     async def generate(
         self,
@@ -19,17 +22,17 @@ class GeminiProvider(BaseAIProvider):
     ) -> AIResponse:
 
         if not self.is_available:
-            raise RuntimeError("Gemini API key is not configured.")
-
-        contents = [
-            {
-                "role": "user",
-                "parts": [{"text": prompt}],
-            }
-        ]
+            raise RuntimeError(
+                "Gemini API key is not configured."
+            )
 
         payload = {
-            "contents": contents,
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [{"text": prompt}],
+                }
+            ],
             "generationConfig": {
                 "temperature": temperature,
                 "maxOutputTokens": max_tokens,
@@ -50,15 +53,35 @@ class GeminiProvider(BaseAIProvider):
                 json=payload,
             )
 
-            response.raise_for_status()
+            if response.is_error:
+                try:
+                    error_data = response.json()
+                    error_details = (
+                        error_data.get("error", {}).get(
+                            "message", response.text
+                        )
+                    )
+                except Exception:
+                    error_details = response.text
+
+                raise RuntimeError(
+                    f"Gemini API returned HTTP "
+                    f"{response.status_code}: {error_details}"
+                )
+
             data = response.json()
 
         candidates = data.get("candidates", [])
 
         if not candidates:
-            raise RuntimeError("Gemini returned an empty response.")
+            raise RuntimeError(
+                f"Gemini returned no candidates. "
+                f"Response: {data}"
+            )
 
-        parts = candidates[0].get("content", {}).get("parts", [])
+        parts = candidates[0].get(
+            "content", {}
+        ).get("parts", [])
 
         generated_text = "\n".join(
             part.get("text", "")
@@ -67,7 +90,9 @@ class GeminiProvider(BaseAIProvider):
         ).strip()
 
         if not generated_text:
-            raise RuntimeError("Gemini returned no text.")
+            raise RuntimeError(
+                "Gemini returned no generated text."
+            )
 
         usage = data.get("usageMetadata", {})
 

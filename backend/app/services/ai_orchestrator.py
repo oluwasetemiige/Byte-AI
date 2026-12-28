@@ -23,7 +23,7 @@ class AIOrchestrator:
     """
 
     TASK_ROUTING = {
-        "tutoring": ["gemini", "openai", "groq"],
+        "tutoring": ["gemini", "groq", "openai"],
         "explanation": ["gemini", "openai", "groq"],
         "document_analysis": ["gemini", "openai", "groq"],
         "summarization": ["gemini", "groq", "openai"],
@@ -54,8 +54,6 @@ class AIOrchestrator:
         }
 
     def get_available_providers(self) -> list[str]:
-        """Return providers with configured API keys."""
-
         return [
             name
             for name, provider in self.providers.items()
@@ -71,12 +69,6 @@ class AIOrchestrator:
         max_tokens: int = 2048,
         provider_override: Optional[str] = None,
     ) -> AIResponse:
-        """
-        Generate a response using automatic provider routing.
-
-        provider_override can be used later when users manually
-        select an AI provider in BYTE AI settings.
-        """
 
         if not prompt or not prompt.strip():
             raise ValueError("The AI prompt cannot be empty.")
@@ -106,7 +98,7 @@ class AIOrchestrator:
         if not available:
             raise RuntimeError(
                 "No configured AI provider is available. "
-                "Please add at least one AI API key to your backend .env file."
+                "Please add an AI API key to backend/.env."
             )
 
         errors = []
@@ -136,22 +128,16 @@ class AIOrchestrator:
                 return result
 
             except Exception as error:
-                logger.warning(
+                logger.exception(
                     "Provider %s failed: %s",
                     provider_name,
-                    type(error).__name__,
+                    str(error),
                 )
 
                 errors.append(provider_name)
 
                 if provider_override:
                     break
-
-        if provider_override:
-            raise RuntimeError(
-                f"The selected AI provider '{provider_override}' "
-                "could not complete the request."
-            )
 
         raise RuntimeError(
             "All configured AI providers failed. "
