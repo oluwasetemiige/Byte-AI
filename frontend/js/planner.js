@@ -244,7 +244,10 @@ taskList.addEventListener("change", event => {
 
   if (!task) return;
 
-  task.completed = checkbox.checked;
+ task.completed = checkbox.checked;
+task.completedAt = task.completed
+  ? new Date().toISOString()
+  : null;
 
   saveTasks();
   renderTasks();
