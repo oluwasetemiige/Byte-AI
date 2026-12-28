@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.api.routes import documents, folders, profile, ai
+from app.api.routes import documents, folders, profile, ai, feedback
 
 
 settings = get_settings()
@@ -26,6 +26,7 @@ app.add_middleware(
 app.include_router(profile.router, prefix=settings.api_v1_prefix)
 app.include_router(folders.router, prefix=settings.api_v1_prefix)
 app.include_router(documents.router, prefix=settings.api_v1_prefix)
+app.include_router(feedback.router, prefix=settings.api_v1_prefix)
 
 # BYTE AI Intelligence Engine
 app.include_router(ai.router, prefix=settings.api_v1_prefix)
