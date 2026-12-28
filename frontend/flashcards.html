@@ -1,1 +1,229 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flashcards · BYTE AI</title><link rel="stylesheet" href="./css/main.css"></head><body><div class="auth-wrap"><section class="auth-card"><a class="brand" href="./dashboard.html">BYTE<span>AI</span></a><p class="tagline">Learn Smarter. Understand Deeper.</p><h1>Flashcards</h1><p class="muted">This module is scheduled for a later development phase. It is not active yet.</p><a class="btn full" style="display:block;text-align:center" href="./dashboard.html">Back to dashboard</a></section></div></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards | BYTE AI</title>
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar" data-sidebar>
+    <a class="brand" href="./dashboard.html">BYTE<span>AI</span></a>
+
+    <div class="sidebar-label">Workspace</div>
+    <nav class="nav">
+      <a href="./dashboard.html"><span>⌂</span> Dashboard</a>
+      <a href="./library.html"><span>▤</span> Library</a>
+      <a href="./notes.html"><span>▧</span> AI Notes</a>
+      <a href="./flashcards.html" class="active"><span>▣</span> Flashcards</a>
+      <a href="./quizzes.html"><span>☷</span> Quizzes</a>
+      <a href="./tutor.html"><span>✧</span> AI Tutor</a>
+      <a href="./audio.html"><span>♫</span> Audio Learning</a>
+      <a href="./planner.html"><span>▦</span> Study Planner</a>
+      <a href="./analytics.html"><span>▥</span> Analytics</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="./settings.html"><span>⚙</span> Settings</a>
+      <button type="button" data-theme-toggle>Toggle theme</button>
+      <button type="button" data-logout>Sign out</button>
+    </div>
+  </aside>
+
+  <button class="sidebar-backdrop" data-sidebar-backdrop aria-label="Close menu"></button>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle mobile-only" data-menu-toggle aria-label="Open menu">☰</button>
+        <div>
+          <strong>Flashcards</strong>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span data-email></span>
+      </div>
+    </header>
+
+    <section class="flashcards-page">
+
+      <div class="flashcards-heading">
+        <div>
+          <p class="eyebrow">ACTIVE RECALL</p>
+          <h1>Learn through practice.</h1>
+          <p>Create flashcards yourself or let BYTE AI generate them for you.</p>
+        </div>
+        <div class="flashcards-total">
+          <span data-total-cards>0</span>
+          <small>Flashcards created</small>
+        </div>
+      </div>
+
+      <div class="flashcard-creation-grid">
+
+        <article class="flashcard-create-card ai-create-card">
+          <div class="flashcard-card-icon ai-icon">✧</div>
+          <span class="feature-label">AI POWERED</span>
+          <h2>Automatic creation</h2>
+          <p>Give BYTE AI a topic and let it create questions and answers for your study session.</p>
+          <button type="button" class="btn primary" data-open-ai>
+            Generate with BYTE AI
+          </button>
+        </article>
+
+        <article class="flashcard-create-card">
+          <div class="flashcard-card-icon manual-icon">＋</div>
+          <span class="feature-label">YOUR CONTENT</span>
+          <h2>Manual creation</h2>
+          <p>Write your own questions and answers and build a personalised study deck.</p>
+          <button type="button" class="btn secondary" data-open-manual>
+            Create manually
+          </button>
+        </article>
+
+      </div>
+
+      <section class="flashcard-panel" data-ai-panel hidden>
+        <div class="flashcard-panel-heading">
+          <div>
+            <h2>Generate flashcards</h2>
+            <p>BYTE AI will create a deck based on your topic.</p>
+          </div>
+          <button type="button" class="icon-button" data-close-panel aria-label="Close">×</button>
+        </div>
+
+        <form data-ai-form>
+          <label for="ai-deck-title">Deck name</label>
+          <input id="ai-deck-title" name="title" placeholder="e.g. Atomic Structure" required>
+
+          <label for="ai-topic">What do you want to study?</label>
+          <textarea id="ai-topic" name="topic" rows="4"
+            placeholder="Enter a topic, explanation or study material..." required></textarea>
+
+          <div class="flashcard-form-row">
+            <div>
+              <label for="ai-card-count">Number of cards</label>
+              <select id="ai-card-count" name="count">
+                <option value="5">5 cards</option>
+                <option value="10" selected>10 cards</option>
+                <option value="15">15 cards</option>
+                <option value="20">20 cards</option>
+              </select>
+            </div>
+            <div>
+              <label for="ai-difficulty">Difficulty</label>
+              <select id="ai-difficulty" name="difficulty">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate" selected>Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="form-message" data-ai-status aria-live="polite"></p>
+
+          <button type="submit" class="btn primary" data-ai-submit>
+            <span>✧</span> Generate flashcards
+          </button>
+        </form>
+      </section>
+
+      <section class="flashcard-panel" data-manual-panel hidden>
+        <div class="flashcard-panel-heading">
+          <div>
+            <h2>Create a flashcard</h2>
+            <p>Add your own question and its answer.</p>
+          </div>
+          <button type="button" class="icon-button" data-close-panel aria-label="Close">×</button>
+        </div>
+
+        <form data-manual-form>
+          <label for="manual-deck-title">Deck name</label>
+          <input id="manual-deck-title" name="title"
+            placeholder="e.g. Chemistry revision" required>
+
+          <label for="manual-question">Question / Front</label>
+          <textarea id="manual-question" name="question" rows="3"
+            placeholder="Enter your question..." required></textarea>
+
+          <label for="manual-answer">Answer / Back</label>
+          <textarea id="manual-answer" name="answer" rows="3"
+            placeholder="Enter the answer..." required></textarea>
+
+          <p class="form-message" data-manual-status aria-live="polite"></p>
+
+          <button type="submit" class="btn primary">Save flashcard</button>
+        </form>
+      </section>
+
+      <section class="flashcards-library">
+        <div class="flashcards-section-heading">
+          <div>
+            <h2>Your study decks</h2>
+            <p>Continue practising with your saved flashcards.</p>
+          </div>
+          <input type="search" data-deck-search placeholder="Search decks...">
+        </div>
+
+        <div class="flashcard-deck-grid" data-deck-list>
+          <div class="flashcards-empty">
+            <div>▣</div>
+            <h3>No flashcards yet</h3>
+            <p>Create your first deck using Automatic or Manual creation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="flashcard-study" data-study-panel hidden>
+        <div class="flashcard-study-heading">
+          <div>
+            <p class="eyebrow">STUDY SESSION</p>
+            <h2 data-study-title>Flashcard deck</h2>
+            <p data-study-progress>Card 1 of 1</p>
+          </div>
+          <button type="button" class="btn secondary" data-exit-study>Exit session</button>
+        </div>
+
+        <div class="flashcard-progress">
+          <div data-progress-bar></div>
+        </div>
+
+        <button type="button" class="flashcard-display" data-flip-card>
+          <span class="flashcard-side-label" data-card-side>QUESTION</span>
+          <span class="flashcard-card-text" data-card-text></span>
+          <span class="flashcard-flip-hint">Click to reveal answer</span>
+        </button>
+
+        <div class="flashcard-study-actions">
+          <button type="button" class="btn secondary" data-previous-card>Previous</button>
+          <button type="button" class="btn secondary" data-next-card>Next</button>
+        </div>
+
+        <div class="flashcard-knowledge-actions">
+          <button type="button" class="btn secondary" data-mark-unknown>Need practice</button>
+          <button type="button" class="btn primary" data-mark-known>I know this</button>
+        </div>
+      </section>
+
+      <section class="flashcards-premium">
+        <div>
+          <span class="feature-label">BYTE PREMIUM</span>
+          <h2>Take your learning further.</h2>
+          <p>Advanced study insights, larger AI-generated decks and smarter revision tools are planned for BYTE Premium.</p>
+        </div>
+        <span class="premium-symbol">✧</span>
+      </section>
+
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="./js/flashcards.js"></script>
+<script type="module" src="./js/navigation.js"></script>
+</body>
+</html>
