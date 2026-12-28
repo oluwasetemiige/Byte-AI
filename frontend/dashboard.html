@@ -79,12 +79,39 @@
         </div>
 
         <div class="byte-tools">
-          <button type="button" class="tool-btn">☁ &nbsp; Upload</button>
-          <button type="button" class="tool-btn">♫ &nbsp; Audio</button>
+
+          <!-- DOCUMENT UPLOAD -->
+          <input
+            type="file"
+            id="document-upload"
+            accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.png,.jpg,.jpeg"
+            hidden
+          >
+
+          <button
+            type="button"
+            class="tool-btn"
+            data-upload-trigger
+          >
+            ☁ &nbsp; Upload
+          </button>
+
+          <button type="button" class="tool-btn">
+            ♫ &nbsp; Audio
+          </button>
+
           <button type="button" class="tool-btn">
             <span class="youtube-icon">▶</span> &nbsp; YouTube
           </button>
+
         </div>
+
+        <p
+          class="form-message"
+          data-upload-status
+          role="status"
+          aria-live="polite"
+        ></p>
 
       </section>
 
@@ -105,6 +132,7 @@
               required
               aria-label="New folder name"
             >
+
             <button class="add-folder-btn" type="submit">
               + Add Folder
             </button>
