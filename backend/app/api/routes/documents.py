@@ -18,6 +18,7 @@ from fastapi import (
 from app.api.dependencies import get_db
 from app.core.auth import AuthenticatedUser, get_current_user
 from app.core.supabase import UserSupabase
+from app.services.ai_orchestrator import ai_engine
 from app.services.document_processor import (
     DocumentProcessingError,
     process_document,
@@ -396,3 +397,112 @@ async def process_uploaded_document(
             )
 
         raise
+
+
+@router.post("/{document_id}/generate-notes")
+async def generate_document_notes(
+    document_id: str,
+    db: Annotated[UserSupabase, Depends(get_db)],
+    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
+):
+    """Generate study notes from an uploaded document."""
+
+    documents = await db.request(
+        "GET",
+        "documents",
+        params={
+            "select": "id,original_filename,storage_path",
+            "id": f"eq.{document_id}",
+            "user_id": f"eq.{user.id}",
+            "limit": "1",
+        },
+    )
+
+    if not documents:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found.",
+        )
+
+    document = documents[0]
+
+    try:
+        file_content = await db.download_file(
+            bucket=BUCKET_NAME,
+            path=document["storage_path"],
+        )
+
+        chunks = process_document(
+            filename=document["original_filename"],
+            file_content=file_content,
+        )
+
+        source_text = "\n\n".join(
+            chunk["content"] for chunk in chunks
+        )[:24000]
+
+        result = await ai_engine.generate(
+            task="notes",
+            prompt=f"""
+Create detailed, well-organised study notes from this document:
+
+{document["original_filename"]}
+
+Include:
+1. Title
+2. Introduction
+3. Main topics and subtopics
+4. Definitions
+5. Explanations
+6. Examples where useful
+7. Important formulas where relevant
+8. Key takeaways
+9. Revision summary
+
+Use the document as your primary source.
+Do not invent facts.
+
+DOCUMENT CONTENT:
+
+{source_text}
+""",
+            system_prompt=(
+                "You are BYTE AI, an educational study assistant. "
+                "Create accurate and understandable study notes."
+            ),
+            temperature=0.5,
+            max_tokens=4096,
+        )
+
+        return {
+            "text": result.text,
+            "provider": result.provider,
+            "model": result.model,
+            "input_tokens": result.input_tokens,
+            "output_tokens": result.output_tokens,
+            "document_id": document_id,
+        }
+
+    except DocumentProcessingError as error:
+        raise HTTPException(
+            status_code=422,
+            detail=str(error),
+        ) from error
+
+    except RuntimeError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error),
+        ) from error
+
+    except HTTPException:
+        raise
+
+    except Exception as error:
+        logger.exception("Document note generation failed")
+
+        raise HTTPException(
+            status_code=502,
+            detail="BYTE could not generate notes from this document.",
+        ) from error
+

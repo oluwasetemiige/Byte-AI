@@ -1,179 +1,210 @@
 
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Notes | BYTE AI</title>
-  <link rel="stylesheet" href="./css/main.css">
-</head>
-<body class="dashboard-page notes-page">
-<div class="app">
+<body class="dashboard-page">
+  <div class="app-layout">
 
-  <aside class="sidebar" data-sidebar>
-    <a class="brand" href="./dashboard.html">
-      <img src="https://jajsrgluwnurrmrcqikx.supabase.co/storage/v1/object/public/brand-assets/byte-logo.png.png" alt="BYTE AI">
-    </a>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="dashboard.html" class="sidebar-brand">
+        <img src="./assets/byte-logo.png" alt="BYTE AI">
+      </a>
 
-    <div class="sidebar-label">WORKSPACE</div>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="./dashboard.html"><span>⌂</span>Dashboard</a>
-      <a href="./library.html"><span>▤</span>My Library</a>
-      <a class="active" href="./notes.html"><span>✎</span>AI Notes</a>
-      <a href="./flashcards.html"><span>▣</span>Flashcards</a>
-      <a href="./quizzes.html"><span>✓</span>Quizzes</a>
-      <a href="./tutor.html"><span>✧</span>AI Tutor</a>
-      <a href="./audio.html"><span>♫</span>Audio Learning</a>
-      <a href="./planner.html"><span>▦</span>Study Planner</a>
-      <a href="./analytics.html"><span>▥</span>Analytics</a>
-    </nav>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="library.html">My Library</a>
+        <a href="notes.html" class="active">AI Notes</a>
+        <a href="flashcards.html">Flashcards</a>
+        <a href="quizzes.html">Quizzes</a>
+        <a href="tutor.html">AI Tutor</a>
+        <a href="audio.html">Audio Learning</a>
+        <a href="planner.html">Study Planner</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="settings.html">Settings</a>
+      </nav>
 
-    <div class="sidebar-bottom">
-      <a href="./settings.html"><span>⚙</span>Settings</a>
-      <button type="button" data-theme-toggle><span>◐</span>Switch theme</button>
-      <button type="button" data-logout><span>↪</span>Sign out</button>
-    </div>
-  </aside>
-
-  <button class="sidebar-backdrop" type="button"
-    data-sidebar-backdrop aria-label="Close navigation"></button>
-
-  <main class="dashboard-main">
-
-    <header class="dashboard-topbar">
-      <div class="topbar-left">
-        <button class="menu-toggle mobile-only" type="button"
-          data-menu-toggle aria-expanded="false">☰</button>
-        <div>
-          <span class="topbar-eyebrow">BYTE INTELLIGENCE ENGINE</span>
-          <p class="topbar-title">AI Notes</p>
-        </div>
+      <div class="sidebar-bottom">
+        <button data-theme-toggle class="theme-toggle">Toggle theme</button>
+        <button data-signout>Sign out</button>
       </div>
-      <div class="topbar-right">
-        <span class="user-email" data-email></span>
-        <button class="theme-button" type="button"
-          data-theme-toggle aria-label="Switch theme">◐</button>
-      </div>
-    </header>
+    </aside>
 
-    <div class="dashboard-content notes-content">
+    <!-- Main workspace -->
+    <main class="notes-page">
 
-      <section class="notes-heading">
+      <header class="notes-topbar">
         <div>
-          <span class="section-eyebrow">YOUR KNOWLEDGE WORKSPACE</span>
-          <h1>Turn information into understanding.</h1>
-          <p>Create clear, structured study notes from your learning materials.</p>
+          <span class="notes-eyebrow">BYTE INTELLIGENCE ENGINE</span>
+          <h1>AI Notes</h1>
+          <p>Turn your learning materials into clear, organised study notes.</p>
         </div>
-        <span class="notes-engine-status"><i></i> AI ENGINE READY</span>
+
+        <div class="notes-top-actions">
+          <span class="notes-engine-status">
+            <span></span> Engine ready
+          </span>
+        </div>
+      </header>
+
+      <!-- Welcome -->
+      <section class="notes-welcome">
+        <div>
+          <span class="notes-eyebrow">YOUR LEARNING WORKSPACE</span>
+          <h2>Your knowledge, <span>organised.</span></h2>
+          <p>
+            Upload your materials or paste your study content.
+            BYTE will help you turn them into structured notes.
+          </p>
+        </div>
       </section>
 
+      <!-- Generator -->
       <section class="notes-generator">
-        <div class="notes-generator-heading">
+
+        <div class="notes-section-heading">
           <div>
-            <span class="section-eyebrow">NOTE GENERATOR</span>
-            <h2>Create a new set of notes</h2>
-            <p>Tell BYTE what you're studying and provide the material.</p>
+            <h2>Create study notes</h2>
+            <p>Start with a document or your own learning material.</p>
           </div>
-          <span class="notes-ai-label">BYTE AI</span>
+          <span class="notes-plan-label">BYTE PREMIUM FEATURE</span>
         </div>
 
         <form data-notes-form>
-          <label for="notes-topic">What topic are you studying?</label>
-          <input id="notes-topic" name="topic" maxlength="180"
-            placeholder="e.g. Introduction to electrochemistry" required>
 
-          <label for="notes-source">Study material or instructions</label>
-          <textarea id="notes-source" name="source" rows="7"
-            maxlength="25000"
-            placeholder="Paste your lecture notes, textbook extracts, or explain what you want to study..."
-            required></textarea>
+          <div class="notes-topic-field">
+            <label for="notes-topic">What are you studying?</label>
+            <input
+              id="notes-topic"
+              type="text"
+              placeholder="e.g. Introduction to Climate Science"
+            >
+          </div>
 
-          <div class="notes-form-footer">
-            <span class="muted small">Be specific for more useful notes.</span>
-            <button class="primary-button" type="submit" data-generate>
-              Generate notes <span>↗</span>
+          <div class="notes-upload-area">
+            <div class="notes-upload-icon">↑</div>
+            <h3>Upload your study material</h3>
+            <p>PDF, DOCX, PPTX or TXT files</p>
+            <span class="notes-upload-hint">
+              Document upload interface — processing will be connected next.
+            </span>
+            <input
+              type="file"
+              accept=".pdf,.docx,.pptx,.txt"
+              disabled
+              aria-label="Document upload coming soon"
+            >
+          </div>
+
+          <div class="notes-source-field">
+            <label for="notes-source">Or paste your study material</label>
+            <textarea
+              id="notes-source"
+              placeholder="Paste your lecture notes, textbook content or study material here..."
+              rows="7"
+            ></textarea>
+          </div>
+
+          <div class="notes-generator-footer">
+            <span data-notes-status>Ready when you are.</span>
+            <button type="submit" data-generate>
+              Generate study notes <span>→</span>
             </button>
           </div>
-          <p class="form-message" data-notes-status role="status"></p>
+
         </form>
       </section>
 
+      <!-- Notes workspace -->
       <section class="notes-workspace">
 
         <div class="notes-list-panel">
-          <div class="notes-list-heading">
+          <div class="notes-list-header">
             <div>
-              <span class="section-eyebrow">YOUR COLLECTION</span>
-              <h2>Saved notes</h2>
+              <h2>My notes</h2>
+              <p><span data-notes-count>0</span> saved notes</p>
             </div>
-            <span class="notes-count" data-notes-count>0</span>
+
+            <button type="button" data-new-note class="notes-new-button">
+              + New
+            </button>
           </div>
 
-          <input type="search" data-notes-search
-            placeholder="Search your notes..." aria-label="Search notes">
+          <input
+            type="search"
+            data-notes-search
+            placeholder="Search your notes..."
+          >
 
           <div class="notes-list" data-notes-list>
-            <div class="notes-list-empty">
-              <span>✎</span>
+            <div class="notes-empty">
+              <span>▤</span>
+              <h3>No notes yet</h3>
               <p>Your saved notes will appear here.</p>
             </div>
           </div>
         </div>
 
+        <!-- Editor -->
         <div class="notes-editor-panel">
-          <div class="notes-editor-heading">
+
+          <div class="notes-editor-header">
             <div>
-              <span class="section-eyebrow">NOTE EDITOR</span>
-              <h2 data-editor-heading>Your notes</h2>
+              <span class="notes-eyebrow">NOTE EDITOR</span>
+              <h2>Your study document</h2>
             </div>
-            <span class="notes-save-indicator" data-save-indicator>Not saved</span>
+
+            <span data-editor-status>Unsaved</span>
           </div>
 
-          <div class="notes-editor-fields">
-            <input type="text" data-editor-title
-              placeholder="Give your notes a title" maxlength="180">
+          <input
+            type="text"
+            data-editor-title
+            class="notes-editor-title"
+            placeholder="Untitled study note"
+          >
 
-            <textarea data-editor-content
-              placeholder="Generate notes or select a saved note to start editing..."
-              aria-label="Note content"></textarea>
+          <div class="notes-editor-toolbar">
+            <span>Editable document</span>
+            <span data-save-indicator>All changes saved locally</span>
           </div>
 
-          <div class="notes-editor-actions">
-            <button type="button" class="secondary-button"
-              data-new-note>New note</button>
-            <div>
-              <button type="button" class="secondary-button"
-                data-export-note>Export .txt</button>
-              <button type="button" class="primary-button"
-                data-save-note>Save note</button>
-            </div>
+          <textarea
+            data-editor-content
+            class="notes-editor-content"
+            placeholder="Your study notes will appear here. You can also write and edit your own notes..."
+          ></textarea>
+
+          <div class="notes-editor-footer">
+            <button type="button" data-export-note class="notes-secondary-button">
+              Export .txt
+            </button>
+
+            <button type="button" data-save-note class="notes-save-button">
+              Save note
+            </button>
           </div>
 
-          <p class="form-message" data-editor-status role="status"></p>
         </div>
-
       </section>
 
+      <!-- Premium preview -->
       <section class="notes-premium">
         <div>
-          <span class="section-eyebrow">MORE FROM BYTE</span>
-          <h2>Take your notes further.</h2>
-          <p>Advanced note customisation, structured study guides and more are planned for BYTE Premium.</p>
+          <span class="notes-eyebrow">UNLOCK MORE WITH BYTE</span>
+          <h2>Go beyond ordinary notes.</h2>
+          <p>
+            BYTE Premium unlocks AI-generated notes, document analysis,
+            structured study guides and more.
+          </p>
         </div>
-        <span class="premium-label">BYTE PREMIUM</span>
+
+        <div class="notes-premium-action">
+          <strong>₦1,200 <small>/ month</small></strong>
+          <a href="premium.html">Explore Premium →</a>
+        </div>
       </section>
 
-      <footer class="dashboard-footer">
-        <span>BYTE AI</span>
-        <span>Learn Smarter. Understand Deeper.</span>
-      </footer>
+    </main>
+  </div>
 
-    </div>
-  </main>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script type="module" src="./js/notes.js"></script>
-<script type="module" src="./js/navigation.js"></script>
+  <script type="module" src="./js/notes.js"></script>
+  <script type="module" src="./js/navigation.js"></script>
 </body>
-</html>
