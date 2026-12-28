@@ -1,1 +1,179 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Tutor · BYTE AI</title><link rel="stylesheet" href="./css/main.css"></head><body><div class="auth-wrap"><section class="auth-card"><a class="brand" href="./dashboard.html">BYTE<span>AI</span></a><p class="tagline">Learn Smarter. Understand Deeper.</p><h1>AI Tutor</h1><p class="muted">This module is scheduled for a later development phase. It is not active yet.</p><a class="btn full" style="display:block;text-align:center" href="./dashboard.html">Back to dashboard</a></section></div></body></html>
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+
+  <title>AI Tutor | BYTE AI</title>
+
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+
+<body class="dashboard-page tutor-page">
+
+<div class="app">
+
+  <aside class="sidebar" data-sidebar>
+
+    <a class="brand" href="./dashboard.html" aria-label="BYTE AI">
+      <img
+        src="https://jajsrgluwnurrmrcqikx.supabase.co/storage/v1/object/public/brand-assets/byte-logo.png.png"
+        alt="BYTE AI logo">
+    </a>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./dashboard.html"><span>⌂</span>Dashboard</a>
+      <a href="./library.html"><span>▤</span>My Library</a>
+      <a href="./notes.html"><span>✎</span>AI Notes</a>
+      <a href="./flashcards.html"><span>▣</span>Flashcards</a>
+      <a href="./quizzes.html"><span>✓</span>Quizzes</a>
+      <a class="active" href="./tutor.html"><span>✧</span>AI Tutor</a>
+      <a href="./audio.html"><span>♫</span>Audio Learning</a>
+      <a href="./planner.html"><span>▦</span>Study Planner</a>
+      <a href="./analytics.html"><span>▥</span>Analytics</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="./settings.html"><span>⚙</span>Settings</a>
+
+      <button type="button" data-theme-toggle>
+        <span>◐</span>Switch theme
+      </button>
+
+      <button type="button" data-logout>
+        <span>↪</span>Sign out
+      </button>
+    </div>
+
+  </aside>
+
+  <button
+    class="sidebar-backdrop"
+    type="button"
+    data-sidebar-backdrop
+    aria-label="Close navigation">
+  </button>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-topbar">
+
+      <div class="topbar-left">
+
+        <button
+          class="menu-toggle mobile-only"
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-label="Open navigation">
+          ☰
+        </button>
+
+        <div>
+          <span class="topbar-eyebrow">BYTE INTELLIGENCE ENGINE</span>
+          <p class="topbar-title">AI Tutor</p>
+        </div>
+
+      </div>
+
+      <div class="topbar-right">
+        <span class="user-email" data-email></span>
+
+        <button
+          class="theme-button"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch theme">
+          ◐
+        </button>
+      </div>
+
+    </header>
+
+    <div class="dashboard-content tutor-content">
+
+      <section class="dashboard-welcome">
+        <div class="welcome-copy">
+          <span class="welcome-tag">YOUR PERSONAL LEARNING ASSISTANT</span>
+
+          <h1>Let's understand something new.</h1>
+
+          <p>
+            Ask questions, explore difficult concepts, and learn at your own pace.
+          </p>
+        </div>
+      </section>
+
+      <section class="tutor-workspace">
+
+        <div class="tutor-heading">
+          <div>
+            <span class="section-eyebrow">BYTE AI TUTOR</span>
+            <h2>Your learning conversation</h2>
+            <p>Ask anything. BYTE will help you understand it.</p>
+          </div>
+
+          <span class="tutor-online">
+            <span></span>
+            AI Assistant
+          </span>
+        </div>
+
+        <div
+          class="tutor-messages"
+          data-tutor-messages
+          aria-live="polite"
+          aria-label="Conversation">
+        </div>
+
+        <form class="tutor-form" data-tutor-form>
+
+          <input
+            type="text"
+            data-tutor-input
+            placeholder="Ask BYTE anything..."
+            autocomplete="off"
+            maxlength="10000"
+            required
+            aria-label="Your question">
+
+          <button
+            type="submit"
+            class="primary-button tutor-send"
+            data-tutor-send>
+            Send ↗
+          </button>
+
+        </form>
+
+        <p
+          class="tutor-status"
+          data-tutor-status
+          role="status"
+          aria-live="polite">
+            BYTE AI is ready to help.
+        </p>
+
+      </section>
+
+      <footer class="dashboard-footer">
+        <span>BYTE AI</span>
+        <span>Learn Smarter. Understand Deeper.</span>
+      </footer>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="./js/tutor.js"></script>
+<script type="module" src="./js/navigation.js"></script>
+
+</body>
+</html>

@@ -3021,3 +3021,197 @@ textarea:focus {
   }
 }
 
+
+/* ==========================================
+   BYTE AI — AI TUTOR
+========================================== */
+
+.tutor-content {
+  max-width: 1050px;
+}
+
+.tutor-workspace {
+  background: var(--dash-panel);
+  border: 1px solid var(--dash-border);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.tutor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 23px 25px;
+  border-bottom: 1px solid var(--dash-border);
+}
+
+.tutor-heading h2 {
+  margin: 8px 0 5px;
+  color: var(--dash-text);
+  font-size: 1.15rem;
+}
+
+.tutor-heading p {
+  margin: 0;
+  color: var(--dash-muted);
+  font-size: .83rem;
+}
+
+.tutor-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--dash-border);
+  border-radius: 30px;
+  color: var(--dash-muted);
+  font-size: .75rem;
+  white-space: nowrap;
+}
+
+.tutor-online span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25b981;
+}
+
+.tutor-messages {
+  height: min(55vh, 520px);
+  min-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 25px;
+  scroll-behavior: smooth;
+}
+
+.tutor-message {
+  width: fit-content;
+  max-width: min(85%, 680px);
+  padding: 14px 17px;
+  border: 1px solid var(--dash-border);
+  border-radius: 13px;
+  background: var(--dash-card);
+}
+
+.tutor-message.user {
+  align-self: flex-end;
+  background: rgba(57, 133, 237, .12);
+  border-color: rgba(57, 133, 237, .3);
+}
+
+.tutor-message.assistant {
+  align-self: flex-start;
+}
+
+.tutor-message-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--dash-accent);
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.tutor-message p {
+  margin: 0;
+  color: var(--dash-text);
+  font-size: .88rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tutor-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 20px;
+  padding: 8px;
+  border: 1px solid var(--dash-border);
+  border-radius: 12px;
+  background: var(--dash-card);
+}
+
+.tutor-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--dash-text);
+  font: inherit;
+  font-size: .88rem;
+  box-shadow: none;
+}
+
+.tutor-form input:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+.tutor-send {
+  flex-shrink: 0;
+}
+
+.tutor-status {
+  min-height: 20px;
+  margin: 12px 22px 18px;
+  color: var(--dash-muted);
+  font-size: .75rem;
+}
+
+.tutor-status:empty {
+  display: none;
+}
+
+/* LIGHT MODE */
+
+:root[data-theme="light"] .tutor-message.user {
+  background: #edf4ff;
+  border-color: #d5e5ff;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .tutor-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .tutor-messages {
+    height: 55vh;
+    min-height: 280px;
+    padding: 17px 13px;
+  }
+
+  .tutor-message {
+    max-width: 94%;
+    padding: 12px;
+  }
+
+  .tutor-form {
+    margin: 0 12px;
+    gap: 5px;
+  }
+
+  .tutor-form input {
+    font-size: .82rem;
+    padding: 10px 7px;
+  }
+
+  .tutor-send {
+    padding: 10px 12px;
+    min-height: 39px;
+  }
+
+  .tutor-status {
+    margin-left: 14px;
+  }
+}
+
