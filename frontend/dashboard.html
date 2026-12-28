@@ -1,159 +1,316 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard · BYTE AI</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+
+  <title>Dashboard | BYTE AI</title>
+
   <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
 </head>
 
-<body>
+<body class="dashboard-page">
+
 <div class="app">
 
   <!-- SIDEBAR -->
   <aside class="sidebar" data-sidebar>
-    <a class="brand" href="./dashboard.html">
-      BYTE<span>AI</span>
+
+    <a class="brand" href="./dashboard.html" aria-label="BYTE AI Home">
+      <img
+        src="https://jajsrgluwnurrmrcqikx.supabase.co/storage/v1/object/public/brand-assets/byte-logo.png.png"
+        alt="BYTE AI">
     </a>
 
+    <div class="sidebar-label">WORKSPACE</div>
+
     <nav class="nav" aria-label="Main navigation">
-      <a class="active" href="./dashboard.html">⌂ &nbsp; Dashboard</a>
-      <a href="./library.html">▤ &nbsp; My Library</a>
-      <a href="./notes.html">✎ &nbsp; AI Notes</a>
-      <a href="./flashcards.html">▣ &nbsp; Flashcards</a>
-      <a href="./quizzes.html">✓ &nbsp; Quizzes</a>
-      <a href="./tutor.html">✧ &nbsp; AI Tutor</a>
-      <a href="./audio.html">♫ &nbsp; Audio Learning</a>
-      <a href="./planner.html">▦ &nbsp; Study Planner</a>
-      <a href="./analytics.html">▥ &nbsp; Analytics</a>
-      <a href="./settings.html">⚙ &nbsp; Settings</a>
+
+      <a class="active" href="./dashboard.html">
+        <span>⌂</span>
+        Dashboard
+      </a>
+
+      <a href="./library.html">
+        <span>▤</span>
+        My Library
+      </a>
+
+      <a href="./notes.html">
+        <span>✎</span>
+        AI Notes
+      </a>
+
+      <a href="./flashcards.html">
+        <span>▣</span>
+        Flashcards
+      </a>
+
+      <a href="./quizzes.html">
+        <span>✓</span>
+        Quizzes
+      </a>
+
+      <a href="./tutor.html">
+        <span>✧</span>
+        AI Tutor
+      </a>
+
+      <a href="./audio.html">
+        <span>♫</span>
+        Audio Learning
+      </a>
+
+      <a href="./planner.html">
+        <span>▦</span>
+        Study Planner
+      </a>
+
+      <a href="./analytics.html">
+        <span>▥</span>
+        Analytics
+      </a>
+
     </nav>
 
-    <div class="side-bottom">
-      <button class="nav" data-theme-toggle>◐ &nbsp; Switch theme</button>
-      <button class="nav" data-logout>↪ &nbsp; Sign out</button>
+    <div class="sidebar-bottom">
+
+      <a href="./settings.html">
+        <span>⚙</span>
+        Settings
+      </a>
+
+      <button type="button" data-theme-toggle>
+        <span>◐</span>
+        Switch theme
+      </button>
+
+      <button type="button" data-logout>
+        <span>↪</span>
+        Sign out
+      </button>
+
     </div>
+
   </aside>
 
   <!-- MAIN CONTENT -->
-  <main>
+  <main class="dashboard-main">
 
-    <div class="topbar">
-      <button class="btn secondary mobile-only"
-        data-menu-toggle
-        aria-expanded="false"
-        aria-label="Toggle navigation">☰</button>
+    <!-- TOPBAR -->
+    <header class="dashboard-topbar">
 
-      <span class="muted small" data-email></span>
+      <div class="topbar-left">
 
-      <div class="top-actions">
-        <button class="btn secondary" data-theme-toggle>◐</button>
+        <button
+          class="menu-toggle mobile-only"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          ☰
+        </button>
+
+        <div>
+          <span class="topbar-eyebrow">YOUR LEARNING SPACE</span>
+          <p class="topbar-title">Dashboard</p>
+        </div>
+
       </div>
-    </div>
 
-    <div class="content">
+      <div class="topbar-right">
+
+        <span class="user-email" data-email></span>
+
+        <button
+          type="button"
+          class="theme-button"
+          data-theme-toggle
+          aria-label="Switch theme">
+          ◐
+        </button>
+
+      </div>
+
+    </header>
+
+    <div class="dashboard-content">
 
       <!-- WELCOME -->
       <section class="welcome">
-        <p class="muted">YOUR LEARNING SPACE</p>
+
+        <span class="welcome-label">YOUR LEARNING SPACE</span>
+
         <h1 data-welcome>Welcome back</h1>
-        <p class="muted">Let's learn something amazing today.</p>
+
+        <p>
+          Continue your learning journey.
+          What would you like to explore today?
+        </p>
+
       </section>
 
-      <!-- ASK BYTE -->
+      <!-- BYTE WORKSPACE -->
       <section class="byte-workspace">
 
-        <h2>
-          <span class="byte-spark">✦</span>
-          What are we learning today?
-        </h2>
+        <div class="workspace-heading">
 
-        <div class="byte-input">
-          <input
-            type="text"
-            placeholder="Ask BYTE anything..."
-            aria-label="Ask BYTE anything"
-          >
-          <button type="button" class="send-btn" aria-label="Send">↑</button>
+          <div>
+            <span class="section-eyebrow">
+              BYTE INTELLIGENCE ENGINE
+            </span>
+
+            <h2>What are we learning today?</h2>
+
+            <p>
+              Upload your learning materials and let BYTE
+              help you understand them.
+            </p>
+          </div>
+
         </div>
 
-        <div class="byte-tools">
+        <!-- UPLOAD -->
+        <div class="upload-area">
 
-          <!-- DOCUMENT UPLOAD -->
+          <div class="upload-icon">↑</div>
+
+          <div class="upload-copy">
+            <strong>Upload your learning materials</strong>
+
+            <span>
+              PDF, DOCX, TXT and PPTX files supported.
+            </span>
+          </div>
+
           <input
             type="file"
             id="document-upload"
-            accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.png,.jpg,.jpeg"
-            hidden
-          >
+            accept=".pdf,.docx,.txt,.pptx"
+            hidden>
 
           <button
             type="button"
-            class="tool-btn"
-            data-upload-trigger
-          >
-            ☁ &nbsp; Upload
-          </button>
-
-          <button type="button" class="tool-btn">
-            ♫ &nbsp; Audio
-          </button>
-
-          <button type="button" class="tool-btn">
-            <span class="youtube-icon">▶</span> &nbsp; YouTube
+            class="upload-button"
+            data-upload-trigger>
+            Upload document
           </button>
 
         </div>
 
         <p
-          class="form-message"
+          class="form-message upload-status"
           data-upload-status
           role="status"
-          aria-live="polite"
-        ></p>
+          aria-live="polite">
+        </p>
 
       </section>
 
-      <!-- LESSONS -->
+      <!-- QUICK ACCESS -->
+      <section class="quick-section">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">YOUR TOOLS</span>
+            <h2>Quick access</h2>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+
+          <a class="quick-card" href="./library.html">
+            <span class="quick-icon">▤</span>
+            <strong>My Library</strong>
+            <span>Organize your learning materials</span>
+          </a>
+
+          <a class="quick-card" href="./notes.html">
+            <span class="quick-icon">✎</span>
+            <strong>AI Notes</strong>
+            <span>Create and explore study notes</span>
+          </a>
+
+          <a class="quick-card" href="./flashcards.html">
+            <span class="quick-icon">▣</span>
+            <strong>Flashcards</strong>
+            <span>Review important concepts</span>
+          </a>
+
+          <a class="quick-card" href="./quizzes.html">
+            <span class="quick-icon">✓</span>
+            <strong>Quizzes</strong>
+            <span>Test your understanding</span>
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- LESSONS AND FOLDERS -->
       <section class="lessons-section">
 
-        <div class="lessons-heading">
-          <h2>
-            <span class="lessons-icon">📁</span>
-            Lessons
-          </h2>
+        <div class="section-heading lessons-heading">
+
+          <div>
+            <span class="section-eyebrow">STAY ORGANIZED</span>
+            <h2>Your learning folders</h2>
+            <p>
+              Organize your documents and learning resources.
+            </p>
+          </div>
 
           <form class="folder-form" data-folder-form>
+
             <input
               name="folderName"
-              placeholder="Folder name"
+              placeholder="New folder name"
               maxlength="80"
               required
-              aria-label="New folder name"
-            >
+              aria-label="New folder name">
 
-            <button class="add-folder-btn" type="submit">
-              + Add Folder
+            <button class="create-folder-button" type="submit">
+              + Create folder
             </button>
+
           </form>
+
         </div>
 
-        <p class="form-message" data-folder-status role="status"></p>
-        <p class="error-text small" data-dashboard-error role="alert"></p>
+        <p
+          class="form-message"
+          data-folder-status
+          role="status">
+        </p>
 
-        <!-- FOLDERS WILL LOAD HERE -->
+        <p
+          class="error-text small"
+          data-dashboard-error
+          role="alert">
+        </p>
+
         <div class="lessons-list" data-folder-list>
-          <p class="muted">Loading your lessons...</p>
+          <p class="muted">Loading your folders...</p>
         </div>
 
       </section>
 
+      <!-- FOOTER -->
+      <footer class="dashboard-footer">
+        <span>BYTE AI</span>
+        <span>Learn Smarter. Understand Deeper.</span>
+      </footer>
+
     </div>
+
   </main>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script type="module" src="./js/dashboard.js"></script>
 <script type="module" src="./js/navigation.js"></script>
 

@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,14 +22,17 @@
 
 <header class="landing-nav">
 
-  <a class="landing-brand" href="./index.html">
-    BYTE<span>AI</span><i></i>
-  </a>
+  <a class="landing-brand" href="./index.html" aria-label="BYTE AI">
+  <img src="https://jajsrgluwnurrmrcqikx.supabase.co/storage/v1/object/public/brand-assets/byte-logo.png.png" alt="BYTE AI">
+</a>
 
   <nav>
     <a href="#features">Features</a>
     <a href="#how-it-works">How it works</a>
     <a class="landing-login" href="./login.html">Log in</a>
+    <button class="landing-login" type="button" data-theme-toggle>
+  ◐ Theme
+</button>
     <a class="landing-nav-cta" href="./register.html">
       Get started <span>↗</span>
     </a>
@@ -245,7 +248,9 @@
 <footer class="landing-footer">
 
   <a class="landing-brand" href="./index.html">
-    BYTE<span>AI</span><i></i>
+    
+  <img src="https://jajsrgluwnurrmrcqikx.supabase.co/storage/v1/object/public/brand-assets/byte-logo.png.png" alt="BYTE AI">
+
   </a>
 
   <span>Learn Smarter. Understand Deeper.</span>
@@ -253,6 +258,6 @@
   <a href="./login.html">Sign in</a>
 
 </footer>
-
+<script type="module" src="./js/navigation.js"></script>
 </body>
 </html>
