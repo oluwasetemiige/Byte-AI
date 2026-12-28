@@ -1,21 +1,36 @@
-
 import { requireSession } from "./auth.js";
 import { apiRequest } from "./api.js";
 
 const session = await requireSession();
 
-if (session) {
-  const name =
-    session.user.user_metadata?.full_name ||
-    session.user.email?.split("@")[0] ||
-    "Learner";
+if (!session) {
+  // requireSession redirects unauthenticated users.
+  throw new Error("Authentication required.");
+}
 
-  document.querySelector("[data-welcome]").textContent =
-    `Welcome back, ${name}`;
+const welcomeElement = document.querySelector("[data-welcome]");
+const emailElement = document.querySelector("[data-email]");
+const errorElement = document.querySelector("[data-dashboard-error]");
 
-  document.querySelector("[data-email]").textContent =
-    session.user.email || "";
+const uploadInput = document.querySelector("#document-upload");
+const uploadButton = document.querySelector("[data-upload-trigger]");
+const uploadStatus = document.querySelector("[data-upload-status]");
 
+const folderForm = document.querySelector("[data-folder-form]");
+const folderStatus = document.querySelector("[data-folder-status]");
+const folderList = document.querySelector("[data-folder-list]");
+
+// USER INFORMATION
+const displayName =
+  session.user.user_metadata?.full_name ||
+  session.user.email?.split("@")[0] ||
+  "Learner";
+
+welcomeElement.textContent = `Welcome back, ${displayName}`;
+emailElement.textContent = session.user.email || "";
+
+// LOAD DASHBOARD DATA
+async function loadDashboard() {
   try {
     const [profileData, folders] = await Promise.all([
       apiRequest("/profile"),
@@ -25,31 +40,29 @@ if (session) {
     const profileName = profileData.profile?.full_name;
 
     if (profileName) {
-      document.querySelector("[data-welcome]").textContent =
-        `Welcome back, ${profileName}`;
+      welcomeElement.textContent = `Welcome back, ${profileName}`;
     }
 
     renderFolders(folders);
 
   } catch (error) {
-    document.querySelector("[data-dashboard-error]").textContent =
-      error.message;
+    errorElement.textContent =
+      `Unable to load your dashboard: ${error.message}`;
   }
 }
 
-// RENDER FOLDERS
+// DISPLAY FOLDERS
 function renderFolders(folders) {
-  const list = document.querySelector("[data-folder-list]");
+  folderList.replaceChildren();
 
-  list.replaceChildren();
+  if (!Array.isArray(folders) || folders.length === 0) {
+    const emptyMessage = document.createElement("p");
 
-  if (!folders.length) {
-    const empty = document.createElement("p");
-    empty.className = "muted";
-    empty.textContent =
-      "Your library is ready. Create your first folder to organize learning materials.";
+    emptyMessage.className = "muted";
+    emptyMessage.textContent =
+      "You haven't created any folders yet. Create one to organize your learning materials.";
 
-    list.append(empty);
+    folderList.appendChild(emptyMessage);
     return;
   }
 
@@ -57,70 +70,72 @@ function renderFolders(folders) {
     const item = document.createElement("div");
     item.className = "folder-row";
 
-    const title = document.createElement("span");
-    title.textContent = folder.name;
+    const name = document.createElement("span");
+    name.textContent = folder.name;
 
     const date = document.createElement("small");
-    date.textContent =
-      new Date(folder.created_at).toLocaleDateString();
+    date.textContent = folder.created_at
+      ? new Date(folder.created_at).toLocaleDateString()
+      : "";
 
-    item.append(title, date);
-    list.append(item);
+    item.append(name, date);
+    folderList.appendChild(item);
   });
 }
 
 // CREATE FOLDER
-document.querySelector("[data-folder-form]")?.addEventListener(
-  "submit",
-  async event => {
-    event.preventDefault();
+folderForm?.addEventListener("submit", async event => {
+  event.preventDefault();
 
-    const input = event.currentTarget.elements.folderName;
-    const button = event.currentTarget.querySelector("button");
-    const status = document.querySelector("[data-folder-status]");
+  const input = folderForm.elements.folderName;
+  const button = folderForm.querySelector("button");
+  const name = input.value.trim();
 
-    const name = input.value.trim();
+  if (!name) return;
 
-    if (!name) return;
+  button.disabled = true;
+  folderStatus.textContent = "Creating folder...";
+  errorElement.textContent = "";
 
-    button.disabled = true;
-    status.textContent = "Creating folder...";
+  try {
+    await apiRequest("/folders", {
+      method: "POST",
+      body: JSON.stringify({ name })
+    });
 
-    try {
-      await apiRequest("/folders", {
-        method: "POST",
-        body: JSON.stringify({ name })
-      });
+    input.value = "";
+    folderStatus.textContent = "Folder created successfully.";
 
-      input.value = "";
-      status.textContent = "Folder created successfully.";
+    const folders = await apiRequest("/folders");
+    renderFolders(folders);
 
-      renderFolders(await apiRequest("/folders"));
+  } catch (error) {
+    folderStatus.textContent = "";
+    errorElement.textContent =
+      `Could not create folder: ${error.message}`;
 
-    } catch (error) {
-      status.textContent = error.message;
-
-    } finally {
-      button.disabled = false;
-    }
+  } finally {
+    button.disabled = false;
   }
-);
-
-// DOCUMENT UPLOAD
-const uploadInput = document.querySelector("#document-upload");
-const uploadButton = document.querySelector("[data-upload-trigger]");
-const uploadStatus = document.querySelector("[data-upload-status]");
-
-uploadButton?.addEventListener("click", () => {
-  uploadInput?.click();
 });
 
+// OPEN FILE PICKER
+uploadButton?.addEventListener("click", () => {
+  uploadInput.click();
+});
+
+// UPLOAD AND PROCESS DOCUMENT AUTOMATICALLY
 uploadInput?.addEventListener("change", async () => {
   const file = uploadInput.files?.[0];
 
   if (!file) return;
 
-  const allowedExtensions = [".pdf", ".docx", ".txt", ".pptx"];
+  const allowedExtensions = [
+    ".pdf",
+    ".docx",
+    ".txt",
+    ".pptx"
+  ];
 
   const extension = file.name
     .slice(file.name.lastIndexOf("."))
@@ -128,7 +143,7 @@ uploadInput?.addEventListener("change", async () => {
 
   if (!allowedExtensions.includes(extension)) {
     uploadStatus.textContent =
-      "Unsupported file type. Upload PDF, DOCX, TXT or PPTX.";
+      "Unsupported file type. Please select PDF, DOCX, TXT or PPTX.";
 
     uploadInput.value = "";
     return;
@@ -138,7 +153,7 @@ uploadInput?.addEventListener("change", async () => {
 
   if (file.size > maxSize) {
     uploadStatus.textContent =
-      "File is too large. Maximum upload size is 25 MB.";
+      "This file is too large. The maximum size is 25 MB.";
 
     uploadInput.value = "";
     return;
@@ -148,63 +163,50 @@ uploadInput?.addEventListener("change", async () => {
   formData.append("file", file);
 
   uploadButton.disabled = true;
+  uploadButton.textContent = "Uploading...";
   uploadStatus.textContent = `Uploading ${file.name}...`;
 
-  let uploadedDocument;
+  errorElement.textContent = "";
 
   try {
-    // UPLOAD DOCUMENT
+    // STEP 1: UPLOAD
     const result = await apiRequest("/documents/upload", {
       method: "POST",
       body: formData
     });
 
-    uploadedDocument = result.document;
+    const document = result.document;
 
-    if (!uploadedDocument?.id) {
+    if (!document?.id) {
       throw new Error(
-        "Upload succeeded, but the document ID was not returned."
+        "The server did not return the uploaded document ID."
       );
     }
 
+    // STEP 2: PROCESS
     uploadStatus.textContent =
-      `${file.name} uploaded. Preparing document processing...`;
-
-  } catch (error) {
-    uploadStatus.textContent =
-      `Upload failed: ${error.message}`;
-
-    console.error("Document upload error:", error);
-
-    uploadButton.disabled = false;
-    uploadInput.value = "";
-    return;
-  }
-
-  try {
-    // PROCESS DOCUMENT
-    uploadStatus.textContent =
-      `Reading ${file.name}...`;
+      `${file.name} uploaded. Preparing it for learning...`;
 
     await apiRequest(
-      `/documents/${encodeURIComponent(uploadedDocument.id)}/process`,
-      {
-        method: "POST"
-      }
+      `/documents/${encodeURIComponent(document.id)}/process`,
+      { method: "POST" }
     );
 
-    // CLEAN SUCCESS MESSAGE
     uploadStatus.textContent =
-      `${file.name} uploaded and processed successfully.`;
+      `${file.name} has been uploaded and processed successfully.`;
 
   } catch (error) {
     uploadStatus.textContent =
-      `${file.name} was uploaded, but processing failed: ${error.message}`;
+      `Could not complete ${file.name}: ${error.message}`;
 
-    console.error("Document processing error:", error);
+    console.error("Document upload or processing error:", error);
 
   } finally {
     uploadButton.disabled = false;
+    uploadButton.textContent = "Upload document";
     uploadInput.value = "";
   }
 });
+
+
+loadDashboard();

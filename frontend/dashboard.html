@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -9,107 +8,66 @@
   <title>Dashboard | BYTE AI</title>
 
   <link rel="stylesheet" href="./css/main.css">
-  <link rel="stylesheet" href="./css/dashboard.css">
 </head>
 
 <body class="dashboard-page">
 
 <div class="app">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar" data-sidebar>
 
-    <a class="brand" href="./dashboard.html" aria-label="BYTE AI Home">
+    <a class="brand" href="./dashboard.html" aria-label="BYTE AI">
       <img
         src="https://jajsrgluwnurrmrcqikx.supabase.co/storage/v1/object/public/brand-assets/byte-logo.png.png"
-        alt="BYTE AI">
+        alt="BYTE AI logo">
     </a>
 
     <div class="sidebar-label">WORKSPACE</div>
 
     <nav class="nav" aria-label="Main navigation">
-
-      <a class="active" href="./dashboard.html">
-        <span>⌂</span>
-        Dashboard
-      </a>
-
-      <a href="./library.html">
-        <span>▤</span>
-        My Library
-      </a>
-
-      <a href="./notes.html">
-        <span>✎</span>
-        AI Notes
-      </a>
-
-      <a href="./flashcards.html">
-        <span>▣</span>
-        Flashcards
-      </a>
-
-      <a href="./quizzes.html">
-        <span>✓</span>
-        Quizzes
-      </a>
-
-      <a href="./tutor.html">
-        <span>✧</span>
-        AI Tutor
-      </a>
-
-      <a href="./audio.html">
-        <span>♫</span>
-        Audio Learning
-      </a>
-
-      <a href="./planner.html">
-        <span>▦</span>
-        Study Planner
-      </a>
-
-      <a href="./analytics.html">
-        <span>▥</span>
-        Analytics
-      </a>
-
+      <a class="active" href="./dashboard.html"><span>⌂</span>Dashboard</a>
+      <a href="./library.html"><span>▤</span>My Library</a>
+      <a href="./notes.html"><span>✎</span>AI Notes</a>
+      <a href="./flashcards.html"><span>▣</span>Flashcards</a>
+      <a href="./quizzes.html"><span>✓</span>Quizzes</a>
+      <a href="./tutor.html"><span>✧</span>AI Tutor</a>
+      <a href="./audio.html"><span>♫</span>Audio Learning</a>
+      <a href="./planner.html"><span>▦</span>Study Planner</a>
+      <a href="./analytics.html"><span>▥</span>Analytics</a>
     </nav>
 
     <div class="sidebar-bottom">
-
-      <a href="./settings.html">
-        <span>⚙</span>
-        Settings
-      </a>
+      <a href="./settings.html"><span>⚙</span>Settings</a>
 
       <button type="button" data-theme-toggle>
-        <span>◐</span>
-        Switch theme
+        <span>◐</span>Switch theme
       </button>
 
       <button type="button" data-logout>
-        <span>↪</span>
-        Sign out
+        <span>↪</span>Sign out
       </button>
-
     </div>
 
   </aside>
 
-  <!-- MAIN CONTENT -->
+  <button
+    class="sidebar-backdrop"
+    type="button"
+    data-sidebar-backdrop
+    aria-label="Close navigation">
+  </button>
+
   <main class="dashboard-main">
 
-    <!-- TOPBAR -->
     <header class="dashboard-topbar">
 
       <div class="topbar-left">
-
         <button
           class="menu-toggle mobile-only"
+          type="button"
           data-menu-toggle
           aria-expanded="false"
-          aria-label="Toggle navigation">
+          aria-label="Open navigation">
           ☰
         </button>
 
@@ -117,72 +75,57 @@
           <span class="topbar-eyebrow">YOUR LEARNING SPACE</span>
           <p class="topbar-title">Dashboard</p>
         </div>
-
       </div>
 
       <div class="topbar-right">
-
         <span class="user-email" data-email></span>
 
         <button
-          type="button"
           class="theme-button"
+          type="button"
           data-theme-toggle
           aria-label="Switch theme">
           ◐
         </button>
-
       </div>
 
     </header>
 
     <div class="dashboard-content">
 
-      <!-- WELCOME -->
-      <section class="welcome">
+      <section class="dashboard-welcome">
+        <div class="welcome-copy">
+          <span class="welcome-tag">YOUR LEARNING SPACE</span>
 
-        <span class="welcome-label">YOUR LEARNING SPACE</span>
+          <h1 data-welcome>Welcome back</h1>
 
-        <h1 data-welcome>Welcome back</h1>
-
-        <p>
-          Continue your learning journey.
-          What would you like to explore today?
-        </p>
-
+          <p>
+            Continue where you left off or start learning something new.
+          </p>
+        </div>
       </section>
 
-      <!-- BYTE WORKSPACE -->
       <section class="byte-workspace">
 
         <div class="workspace-heading">
-
           <div>
-            <span class="section-eyebrow">
-              BYTE INTELLIGENCE ENGINE
-            </span>
+            <span class="section-eyebrow">BYTE INTELLIGENCE ENGINE</span>
 
             <h2>What are we learning today?</h2>
 
             <p>
-              Upload your learning materials and let BYTE
-              help you understand them.
+              Upload your study materials and turn them into structured learning resources.
             </p>
           </div>
-
         </div>
 
-        <!-- UPLOAD -->
         <div class="upload-area">
 
-          <div class="upload-icon">↑</div>
+          <div class="upload-icon" aria-hidden="true">↑</div>
 
           <div class="upload-copy">
             <strong>Upload your learning materials</strong>
-
-            <span>
-              PDF, DOCX, TXT and PPTX files supported.
-            </span>
+            <span>PDF, DOCX, TXT and PPTX · Maximum 25 MB</span>
           </div>
 
           <input
@@ -193,7 +136,7 @@
 
           <button
             type="button"
-            class="upload-button"
+            class="primary-button"
             data-upload-trigger>
             Upload document
           </button>
@@ -209,7 +152,6 @@
 
       </section>
 
-      <!-- QUICK ACCESS -->
       <section class="quick-section">
 
         <div class="section-heading">
@@ -224,19 +166,19 @@
           <a class="quick-card" href="./library.html">
             <span class="quick-icon">▤</span>
             <strong>My Library</strong>
-            <span>Organize your learning materials</span>
+            <span>Access your uploaded materials</span>
           </a>
 
           <a class="quick-card" href="./notes.html">
             <span class="quick-icon">✎</span>
             <strong>AI Notes</strong>
-            <span>Create and explore study notes</span>
+            <span>Review your study notes</span>
           </a>
 
           <a class="quick-card" href="./flashcards.html">
             <span class="quick-icon">▣</span>
             <strong>Flashcards</strong>
-            <span>Review important concepts</span>
+            <span>Revise important concepts</span>
           </a>
 
           <a class="quick-card" href="./quizzes.html">
@@ -249,7 +191,6 @@
 
       </section>
 
-      <!-- LESSONS AND FOLDERS -->
       <section class="lessons-section">
 
         <div class="section-heading lessons-heading">
@@ -257,24 +198,21 @@
           <div>
             <span class="section-eyebrow">STAY ORGANIZED</span>
             <h2>Your learning folders</h2>
-            <p>
-              Organize your documents and learning resources.
-            </p>
+            <p>Keep your learning materials organized.</p>
           </div>
 
           <form class="folder-form" data-folder-form>
-
             <input
               name="folderName"
+              type="text"
               placeholder="New folder name"
               maxlength="80"
               required
               aria-label="New folder name">
 
-            <button class="create-folder-button" type="submit">
+            <button class="primary-button" type="submit">
               + Create folder
             </button>
-
           </form>
 
         </div>
@@ -282,7 +220,8 @@
         <p
           class="form-message"
           data-folder-status
-          role="status">
+          role="status"
+          aria-live="polite">
         </p>
 
         <p
@@ -297,7 +236,6 @@
 
       </section>
 
-      <!-- FOOTER -->
       <footer class="dashboard-footer">
         <span>BYTE AI</span>
         <span>Learn Smarter. Understand Deeper.</span>
@@ -310,7 +248,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script type="module" src="./js/dashboard.js"></script>
 <script type="module" src="./js/navigation.js"></script>
 
