@@ -3,5 +3,5 @@
 export const CONFIG = Object.freeze({
   SUPABASE_URL: "https://jajsrgluwnurrmrcqikx.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_pUS9_KM97R_rD0QY4tRK1A_CVI3WBB1",
-  API_BASE_URL: "https://byte-ai-4viw.onrender.com/api/v1"
+  API_BASE_URL: "https://byte-ai-1.onrender.com"
 });
