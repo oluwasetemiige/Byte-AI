@@ -192,8 +192,11 @@ uploadInput?.addEventListener("change", async () => {
       { method: "POST" }
     );
 
-    uploadStatus.textContent =
-      `${file.name} has been uploaded and processed successfully.`;
+   uploadStatus.textContent =
+  `${file.name} has been uploaded and processed successfully.`;
+
+window.location.href =
+  `./study.html?document=${encodeURIComponent(document.id)}`;
 
   } catch (error) {
     uploadStatus.textContent =
