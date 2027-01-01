@@ -9,3 +9,4 @@ export const supabase = window.supabase.createClient(
   CONFIG.SUPABASE_ANON_KEY,
   { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
 );
+window.byteSupabase = supabase;
