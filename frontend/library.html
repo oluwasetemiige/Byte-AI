@@ -98,9 +98,16 @@
         <div class="lessons-heading">
           <h2>Your Documents</h2>
 
-          <a class="btn secondary" href="./dashboard.html">
-            + Upload Document
-          </a>
+          <button type="button" class="btn secondary" data-library-upload-trigger>
+  + Upload Document
+</button>
+
+<input
+  type="file"
+  id="library-document-upload"
+  accept=".pdf,.docx,.txt,.pptx"
+  hidden
+/>
         </div>
 
         <p
