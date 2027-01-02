@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Studio · BYTE AI</title>
+  <link rel="stylesheet" href="./css/main.css">
+
+  <style>
+    .studio {
+      max-width: 1450px;
+      margin: auto;
+    }
+
+    .studio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .studio-eyebrow {
+      color: #8b83b9;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+    }
+
+    .studio-title {
+      margin: 9px 0;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .studio-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 23px;
+      margin-bottom: 20px;
+    }
+
+    .studio-panel h2 {
+      margin-bottom: 8px;
+    }
+
+    .studio-description {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .studio-progress {
+      height: 7px;
+      background: var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .studio-progress span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: #7567ff;
+    }
+
+    .studio-source {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-source:last-child {
+      border-bottom: 0;
+    }
+
+    .source-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: #7567ff20;
+      color: #a99dff;
+      font-weight: 800;
+      font-size: .75rem;
+    }
+
+    .source-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .source-info strong {
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: .88rem;
+    }
+
+    .source-info small {
+      color: var(--muted);
+      display: block;
+      margin-top: 5px;
+    }
+
+    .source-picker {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .source-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .source-option input {
+      width: auto;
+      accent-color: #7567ff;
+    }
+
+    .studio-tools {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 18px;
+    }
+
+    .studio-tool {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--panel);
+    }
+
+    .studio-tool strong {
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .studio-tool p {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .studio-placeholder {
+      border: 1px dashed var(--border);
+      border-radius: 13px;
+      padding: 30px 18px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .studio-status {
+      min-height: 22px;
+      color: var(--muted);
+      font-size: .85rem;
+      margin-top: 12px;
+    }
+
+    .studio-error {
+      color: var(--danger);
+    }
+
+    .studio-back {
+      display: inline-flex;
+      margin-bottom: 25px;
+      color: var(--muted);
+    }
+
+    @media(max-width: 950px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 550px) {
+      .studio-tools {
+        grid-template-columns: 1fr;
+      }
+
+      .studio-header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar" data-sidebar>
+    <a class="brand" href="./dashboard.html">
+      BYTE<span>AI</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./dashboard.html">⌂ &nbsp; Dashboard</a>
+      <a href="./library.html">▤ &nbsp; My Library</a>
+      <a class="active" href="./study.html">▣ &nbsp; Course Studio</a>
+      <a href="./notes.html">✎ &nbsp; AI Notes</a>
+      <a href="./flashcards.html">▣ &nbsp; Flashcards</a>
+      <a href="./quizzes.html">✓ &nbsp; Quizzes</a>
+      <a href="./tutor.html">✧ &nbsp; AI Tutor</a>
+      <a href="./audio.html">♫ &nbsp; Audio Learning</a>
+      <a href="./planner.html">▦ &nbsp; Study Planner</a>
+      <a href="./analytics.html">▥ &nbsp; Analytics</a>
+    </nav>
+
+    <div class="side-bottom">
+      <button class="nav" data-theme-toggle>
+        ◐ &nbsp; Switch theme
+      </button>
+      <button class="nav" data-logout>
+        ↪ &nbsp; Sign out
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <button class="btn secondary mobile-only"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-label="Toggle navigation">☰</button>
+
+      <span class="muted small" data-email></span>
+
+      <div class="top-actions">
+        <button class="btn secondary" data-theme-toggle>◐</button>
+      </div>
+    </div>
+
+    <div class="studio">
+
+      <a class="studio-back" href="./library.html">
+        ← Back to My Library
+      </a>
+
+      <header class="studio-header">
+        <div>
+          <p class="studio-eyebrow">YOUR PERSONAL LEARNING WORKSPACE</p>
+          <h1 class="studio-title" data-course-title>
+            Loading Course Studio...
+          </h1>
+          <p class="muted" data-course-subtitle>
+            Your learning materials, organized into one workspace.
+          </p>
+        </div>
+      </header>
+
+      <div class="studio-grid">
+
+        <section>
+
+          <div class="studio-panel">
+            <h2>Learning overview</h2>
+            <p class="studio-description">
+              Your course workspace is ready for learning.
+              Add supporting documents to build a broader knowledge base.
+            </p>
+
+            <div class="studio-progress">
+              <span></span>
+            </div>
+
+            <p class="muted small">
+              Learning progress will appear here.
+            </p>
+          </div>
+
+          <div class="studio-panel">
+            <h2>Learning materials</h2>
+            <p class="studio-description">
+              Your selected documents are the sources for this workspace.
+            </p>
+
+            <div id="selected-sources">
+              <p class="muted">Loading source documents...</p>
+            </div>
+          </div>
+
+          <div class="studio-panel">
+            <h2>Course learning tools</h2>
+            <p class="studio-description">
+              Your learning tools will be organized around the selected
+              source materials.
+            </p>
+
+            <div class="studio-tools">
+              <div class="studio-tool">
+                <strong>AI Notes</strong>
+                <p>Understand and summarize your course materials.</p>
+              </div>
+
+              <div class="studio-tool">
+                <strong>Flashcards</strong>
+                <p>Review important concepts and definitions.</p>
+              </div>
+
+              <div class="studio-tool">
+                <strong>Quizzes</strong>
+                <p>Test your understanding of the material.</p>
+              </div>
+
+              <div class="studio-tool">
+                <strong>AI Tutor</strong>
+                <p>Learn difficult concepts through explanations.</p>
+              </div>
+
+              <div class="studio-tool">
+                <strong>Audio Learning</strong>
+                <p>Explore your learning materials through audio.</p>
+              </div>
+
+              <div class="studio-tool">
+                <strong>Study Planner</strong>
+                <p>Organize your learning sessions.</p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <aside>
+
+          <div class="studio-panel">
+            <h2>Course sources</h2>
+            <p class="studio-description">
+              Select additional processed documents to use as supporting
+              sources in this workspace.
+            </p>
+
+            <div id="available-sources" class="source-picker">
+              <p class="muted">Loading your library...</p>
+            </div>
+
+            <button
+              class="btn full"
+              id="add-sources-button"
+              type="button">
+              Add selected sources
+            </button>
+
+            <p id="source-status" class="studio-status"
+              role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="studio-panel">
+            <h2>Workspace information</h2>
+
+            <p class="studio-description">
+              <strong>Source documents:</strong>
+              <span id="source-count">0</span>
+            </p>
+
+            <p class="studio-description">
+              <strong>Workspace:</strong> Active
+            </p>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="./js/study.js"></script>
+<script type="module" src="./js/navigation.js"></script>
+
+</body>
+</html>
