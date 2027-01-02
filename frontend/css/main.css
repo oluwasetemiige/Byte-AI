@@ -6611,3 +6611,43 @@ body.dashboard-page.notes-page {
     flex: 1;
   }
 }
+.study-progress-card {
+  text-align: center;
+}
+
+.study-progress-circle {
+  width: 148px;
+  height: 148px;
+  display: block;
+  margin: 18px auto 12px;
+}
+
+.study-progress-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 10;
+}
+
+.study-progress-value {
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 301.6;
+  stroke-dashoffset: 301.6;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+}
+
+.study-progress-number {
+  fill: currentColor;
+  font-size: 21px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.study-progress-caption {
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.6;
+}
