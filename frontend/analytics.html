@@ -1,488 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5ff">
   <title>Analytics | BYTE AI</title>
   <link rel="stylesheet" href="./css/main.css">
-
-  <style>
-    .analytics-content {
-      max-width: 1150px;
-      margin: auto;
-      padding: 28px;
-    }
-
-    .analytics-header {
-      margin-bottom: 25px;
-    }
-
-    .analytics-header h1 {
-      font-size: 27px;
-      margin: 0 0 8px;
-    }
-
-    .analytics-header p,
-    .analytics-muted {
-      color: var(--muted, #929bb0);
-    }
-
-    .analytics-notice {
-      padding: 13px 16px;
-      margin-bottom: 22px;
-      border: 1px solid rgba(139,117,245,.25);
-      border-radius: 10px;
-      background: rgba(139,117,245,.08);
-      color: var(--muted, #929bb0);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 15px;
-      margin-bottom: 22px;
-    }
-
-    .analytics-card,
-    .analytics-panel {
-      background: var(--card, #121d30);
-      border: 1px solid var(--border, rgba(255,255,255,.08));
-      border-radius: 15px;
-      padding: 20px;
-      min-width: 0;
-    }
-
-    .analytics-card span {
-      display: block;
-      color: var(--muted, #929bb0);
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-
-    .analytics-card strong {
-      display: block;
-      font-size: 27px;
-      font-weight: 750;
-    }
-
-    .analytics-card small {
-      display: block;
-      margin-top: 7px;
-      color: var(--muted, #929bb0);
-      font-size: 12px;
-    }
-
-    .analytics-main-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    .analytics-panel h2 {
-      font-size: 17px;
-      margin: 0 0 7px;
-    }
-
-    .analytics-panel > p {
-      font-size: 13px;
-      margin: 0 0 22px;
-      color: var(--muted, #929bb0);
-    }
-
-    .weekly-chart {
-      height: 190px;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 12px;
-      align-items: end;
-      padding-top: 12px;
-    }
-
-    .chart-day {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: end;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .chart-bar-area {
-      width: 100%;
-      height: 145px;
-      display: flex;
-      align-items: end;
-      justify-content: center;
-    }
-
-    .chart-bar {
-      width: min(35px, 75%);
-      min-height: 4px;
-      border-radius: 7px 7px 2px 2px;
-      background: linear-gradient(180deg, #a18cff, #6954dc);
-      transition: height .25s ease;
-    }
-
-    .chart-day span {
-      font-size: 11px;
-      color: var(--muted, #929bb0);
-    }
-
-    .chart-day strong {
-      font-size: 11px;
-    }
-
-    .completion-ring-wrap {
-      display: grid;
-      place-items: center;
-      padding: 10px 0 5px;
-    }
-
-    .completion-ring {
-      width: 155px;
-      height: 155px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: conic-gradient(
-        #8b75f5 0deg,
-        #8b75f5 var(--ring-progress),
-        var(--panel, #0d1424) var(--ring-progress),
-        var(--panel, #0d1424) 360deg
-      );
-      position: relative;
-    }
-
-    .completion-ring::before {
-      content: "";
-      position: absolute;
-      width: 122px;
-      height: 122px;
-      border-radius: 50%;
-      background: var(--card, #121d30);
-    }
-
-    .completion-ring div {
-      position: relative;
-      text-align: center;
-    }
-
-    .completion-ring strong {
-      display: block;
-      font-size: 27px;
-    }
-
-    .completion-ring span {
-      font-size: 11px;
-      color: var(--muted, #929bb0);
-    }
-
-    .ring-legend {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-      font-size: 12px;
-      color: var(--muted, #929bb0);
-    }
-
-    .legend-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #8b75f5;
-      margin-right: 6px;
-    }
-
-    .legend-dot.pending {
-      background: #536078;
-    }
-
-    .performance-list {
-      display: grid;
-      gap: 20px;
-      margin-top: 20px;
-    }
-
-    .performance-row {
-      display: grid;
-      grid-template-columns: 115px 1fr 42px;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-    }
-
-    .performance-row > span:first-child {
-      color: var(--muted, #929bb0);
-    }
-
-    .performance-track {
-      height: 8px;
-      border-radius: 20px;
-      background: var(--panel, #0d1424);
-      overflow: hidden;
-    }
-
-    .performance-fill {
-      height: 100%;
-      border-radius: 20px;
-      background: #8b75f5;
-    }
-
-    .performance-row strong {
-      text-align: right;
-    }
-
-    .recent-activity {
-      display: grid;
-      gap: 0;
-    }
-
-    .activity-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 13px;
-      padding: 15px 0;
-      border-bottom: 1px solid var(--border, rgba(255,255,255,.08));
-    }
-
-    .activity-item:last-child {
-      border-bottom: 0;
-    }
-
-    .activity-icon {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: rgba(139,117,245,.12);
-    }
-
-    .activity-details {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .activity-details strong {
-      display: block;
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
-
-    .activity-details span {
-      display: block;
-      color: var(--muted, #929bb0);
-      font-size: 12px;
-      margin-top: 5px;
-    }
-
-    .analytics-empty {
-      padding: 30px 12px;
-      text-align: center;
-      color: var(--muted, #929bb0);
-      font-size: 13px;
-    }
-
-    @media(max-width: 1000px) {
-      .analytics-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media(max-width: 750px) {
-      .analytics-main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media(max-width: 600px) {
-      .analytics-content {
-        padding: 18px 14px;
-      }
-
-      .analytics-grid {
-        gap: 10px;
-      }
-
-      .analytics-card,
-      .analytics-panel {
-        padding: 15px;
-      }
-
-      .analytics-card strong {
-        font-size: 23px;
-      }
-
-      .performance-row {
-        grid-template-columns: 90px 1fr 35px;
-        gap: 8px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./css/analytics.css">
 </head>
-
 <body class="dashboard-page">
-  <div class="app">
+<div class="app">
+  <aside class="sidebar" data-sidebar>
+    <a class="brand" href="./dashboard.html" aria-label="BYTE AI">
+      <img src="https://jajsrgluwnurrmrcqikx.supabase.co/storage/v1/object/public/brand-assets/byte-logo.png.png" alt="BYTE AI logo">
+    </a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./dashboard.html"><span>⌂</span>Dashboard</a>
+      <a href="./library.html"><span>▤</span>My Library</a>
+      <a href="./study.html"><span>▣</span>Course Studio</a>
+      <a href="./notes.html"><span>✎</span>AI Notes</a>
+      <a href="./flashcards.html"><span>▣</span>Flashcards</a>
+      <a href="./quizzes.html"><span>✓</span>Quizzes</a>
+      <a href="./tutor.html"><span>✧</span>AI Tutor</a>
+      <a href="./audio.html"><span>♫</span>Audio Learning</a>
+      <a href="./planner.html"><span>▦</span>Study Planner</a>
+      <a class="active" href="./analytics.html"><span>▥</span>Analytics</a>
+      <a href="./feedback.html"><span>✉</span>Feedback &amp; Support</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="./settings.html">Settings</a>
+      <button type="button" data-theme-toggle><span>◐</span>Switch theme</button>
+      <button type="button" data-logout><span>↪</span>Sign out</button>
+    </div>
+  </aside>
 
-    <aside class="sidebar">
-      <div class="brand">
-        <span>BYTE</span> AI
+  <button class="sidebar-backdrop" type="button" data-sidebar-backdrop aria-label="Close navigation"></button>
+
+  <main class="dashboard-main analytics-main">
+    <header class="dashboard-topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle mobile-only" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation">☰</button>
+        <div>
+          <span class="topbar-eyebrow">BYTE INTELLIGENCE ENGINE</span>
+          <p class="topbar-title">Learning Analytics</p>
+        </div>
       </div>
+      <div class="topbar-right">
+        <span class="user-email" data-email></span>
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch theme">◐</button>
+      </div>
+    </header>
 
-      <nav class="nav">
-        <a href="./dashboard.html">Dashboard</a>
-        <a href="./library.html">My Library</a>
-        <a href="./notes.html">AI Notes</a>
-        <a href="./flashcards.html">Flashcards</a>
-        <a href="./quizzes.html">Quizzes</a>
-        <a href="./tutor.html">AI Tutor</a>
-        <a href="./audio.html">Audio Learning</a>
-        <a href="./planner.html">Study Planner</a>
-        <a href="./analytics.html" class="active">Analytics</a>
-        <a href="./feedback.html">Feedback & Support</a>
+    <section class="analytics-content">
+      <nav class="analytics-tabs" aria-label="Learning navigation">
+        <a href="./dashboard.html"><span>◉</span>Overview</a>
+        <a href="./study.html"><span>♧</span>Personalized Learning</a>
+        <a href="./library.html"><span>▤</span>Study Materials</a>
+        <a href="./tutor.html"><span>✧</span>AI Assistant</a>
+        <a href="./premium.html"><span>♕</span>Rewards</a>
+        <a class="active" href="./analytics.html"><span>⌁</span>Progress</a>
       </nav>
 
-      <div class="side-bottom">
-        <a href="./settings.html">Settings</a>
-        <button data-logout type="button">Sign out</button>
+      <div class="analytics-heading">
+        <div>
+          <p class="analytics-eyebrow">YOUR LEARNING JOURNEY</p>
+          <h1>Progress Overview</h1>
+          <p>See how your understanding and learning consistency are growing.</p>
+        </div>
+        <button class="analytics-refresh" id="refreshAnalytics" type="button">↻ Refresh data</button>
       </div>
-    </aside>
 
-    <main class="dashboard-main">
-      <header class="dashboard-topbar">
-        <div>
-          <button data-menu-toggle type="button" aria-label="Toggle menu">☰</button>
-          <span>Analytics</span>
-        </div>
+      <p class="analytics-status" id="analyticsStatus" role="status" aria-live="polite">Loading your learning data…</p>
 
-        <div>
-          <button data-theme-toggle type="button" aria-label="Toggle theme">◐</button>
-          <span data-email></span>
-        </div>
-      </header>
-
-      <section class="analytics-content">
-        <div class="analytics-header">
-          <h1>Your learning analytics</h1>
-          <p class="analytics-muted">
-            Understand your progress and keep improving.
-          </p>
-        </div>
-
-        <div class="analytics-notice">
-          These insights are based on activity saved in this browser.
-          They are not yet synced across your devices.
-        </div>
-
-        <div class="analytics-grid">
-          <div class="analytics-card">
-            <span>Quiz attempts</span>
-            <strong id="quizAttempts">0</strong>
-            <small>Total recorded attempts</small>
-          </div>
-
-          <div class="analytics-card">
-            <span>Average quiz score</span>
-            <strong id="averageScore">—</strong>
-            <small>Across recorded quiz attempts</small>
-          </div>
-
-          <div class="analytics-card">
-            <span>Tasks completed</span>
-            <strong id="tasksCompleted">0</strong>
-            <small id="taskSummary">0 tasks created</small>
-          </div>
-
-          <div class="analytics-card">
-            <span>Audio lessons</span>
-            <strong id="audioLessons">0</strong>
-            <small>Lessons recorded in this browser</small>
-          </div>
-        </div>
-
-        <div class="analytics-main-grid">
-          <section class="analytics-panel">
-            <h2>Weekly learning activity</h2>
-            <p>Recorded quizzes, completed tasks and audio lessons over the last 7 days.</p>
-
-            <div class="weekly-chart" id="weeklyChart"></div>
-          </section>
-
-          <section class="analytics-panel">
-            <h2>Study task progress</h2>
-            <p>How much of your study plan you've completed.</p>
-
-            <div class="completion-ring-wrap">
-              <div class="completion-ring" id="completionRing">
-                <div>
-                  <strong id="completionPercent">0%</strong>
-                  <span>Completed</span>
-                </div>
-              </div>
+      <div class="analytics-top-grid">
+        <section class="analytics-panel subject-overview-panel">
+          <div class="panel-title-row">
+            <div>
+              <h2>Subject Progress Overview</h2>
+              <p>Completed lessons across your courses</p>
             </div>
-
-            <div class="ring-legend">
-              <span><i class="legend-dot"></i>Completed</span>
-              <span><i class="legend-dot pending"></i>Pending</span>
+            <span class="panel-kicker">ALL COURSES</span>
+          </div>
+          <div class="subject-overview-body">
+            <div class="subject-donut" id="subjectDonut" role="img" aria-label="Subject progress chart">
+              <div class="donut-hole"><strong id="subjectTotal">0</strong><span>lessons done</span></div>
             </div>
-          </section>
+            <div class="subject-legend" id="subjectLegend">
+              <p class="analytics-empty">Your course subjects will appear here.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="analytics-panel weekly-panel">
+          <div class="panel-title-row">
+            <div>
+              <h2>Weekly Activity</h2>
+              <p>Your learning activity over the last 7 days</p>
+            </div>
+            <span class="panel-kicker">LAST 7 DAYS</span>
+          </div>
+          <div class="weekly-legend">
+            <span><i class="legend-swatch lessons"></i>Lessons completed</span>
+            <span><i class="legend-swatch quizzes"></i>Quiz attempts</span>
+          </div>
+          <div class="weekly-chart-wrap">
+            <div class="weekly-y-axis" aria-hidden="true"><span>—</span><span>—</span><span>—</span><span>0</span></div>
+            <div class="weekly-chart" id="weeklyChart" aria-label="Weekly activity bar chart">
+              <p class="analytics-empty">Loading weekly activity…</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="analytics-panel learning-progress-panel">
+        <div class="panel-title-row learning-panel-heading">
+          <div>
+            <h2>Learning Progress</h2>
+            <p>Progress and performance for each of your courses</p>
+          </div>
+          <span class="panel-kicker">YOUR PERFORMANCE</span>
         </div>
-
-        <div class="analytics-main-grid">
-          <section class="analytics-panel">
-            <h2>Learning overview</h2>
-            <p>Your recorded activity across BYTE AI features.</p>
-
-            <div class="performance-list">
-              <div class="performance-row">
-                <span>Quizzes</span>
-                <div class="performance-track">
-                  <div class="performance-fill" id="quizBar"></div>
-                </div>
-                <strong id="quizCount">0</strong>
-              </div>
-
-              <div class="performance-row">
-                <span>Study tasks</span>
-                <div class="performance-track">
-                  <div class="performance-fill" id="taskBar"></div>
-                </div>
-                <strong id="taskCount">0</strong>
-              </div>
-
-              <div class="performance-row">
-                <span>Audio lessons</span>
-                <div class="performance-track">
-                  <div class="performance-fill" id="audioBar"></div>
-                </div>
-                <strong id="audioCount">0</strong>
-              </div>
+        <div class="learning-progress-grid">
+          <div class="subject-progress-column">
+            <h3>Subject Progress</h3>
+            <div id="subjectProgressList" class="subject-progress-list">
+              <p class="analytics-empty">Loading course progress…</p>
             </div>
-          </section>
-
-          <section class="analytics-panel">
-            <h2>Recent activity</h2>
-            <p>Your latest recorded learning activities.</p>
-
-            <div class="recent-activity" id="recentActivity">
-              <div class="analytics-empty">Loading activity...</div>
+          </div>
+          <div class="recent-activities-column">
+            <h3>Recent Activities</h3>
+            <div id="recentActivities" class="recent-activities">
+              <p class="analytics-empty">Loading recent activity…</p>
             </div>
-          </section>
+          </div>
         </div>
       </section>
-    </main>
-  </div>
+      <footer class="analytics-footer"><span>BYTE AI</span><span>Learn Smarter. Understand Deeper.</span></footer>
+    </section>
+  </main>
+</div>
 
-  <script type="module" src="./js/analytics.js"></script>
-  <script type="module" src="./js/navigation.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="./js/analytics.js"></script>
+<script type="module" src="./js/navigation.js"></script>
 </body>
 </html>
