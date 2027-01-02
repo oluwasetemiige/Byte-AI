@@ -58,20 +58,52 @@
       line-height: 1.7;
     }
 
-    .studio-progress {
-      height: 7px;
-      background: var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      margin-top: 15px;
+    /* CIRCULAR STUDY PROGRESS */
+
+    .study-progress-card {
+      text-align: center;
     }
 
-    .studio-progress span {
+    .study-progress-circle {
+      width: 148px;
+      height: 148px;
       display: block;
-      width: 0%;
-      height: 100%;
-      background: #7567ff;
+      margin: 18px auto 12px;
+      overflow: visible;
     }
+
+    .study-progress-track {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 10;
+    }
+
+    .study-progress-value {
+      fill: none;
+      stroke: #22c55e;
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 301.6;
+      stroke-dashoffset: 301.6;
+      transform: rotate(-90deg);
+      transform-origin: 60px 60px;
+      transition: stroke-dashoffset .6s ease;
+    }
+
+    .study-progress-number {
+      fill: currentColor;
+      font-size: 21px;
+      font-weight: 800;
+      text-anchor: middle;
+    }
+
+    .study-progress-caption {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    /* SELECTED SOURCES */
 
     .studio-source {
       display: flex;
@@ -115,6 +147,8 @@
       margin-top: 5px;
     }
 
+    /* SOURCE PICKER */
+
     .source-picker {
       display: grid;
       gap: 10px;
@@ -135,6 +169,8 @@
       width: auto;
       accent-color: #7567ff;
     }
+
+    /* LEARNING TOOLS */
 
     .studio-tools {
       display: grid;
@@ -188,9 +224,15 @@
       color: var(--muted);
     }
 
+    /* RESPONSIVE */
+
     @media(max-width: 950px) {
       .studio-grid {
         grid-template-columns: 1fr;
+      }
+
+      .study-progress-card {
+        max-width: none;
       }
     }
 
@@ -201,6 +243,10 @@
 
       .studio-header {
         flex-direction: column;
+      }
+
+      .studio-panel {
+        padding: 18px;
       }
     }
   </style>
@@ -231,6 +277,7 @@
       <button class="nav" data-theme-toggle>
         ◐ &nbsp; Switch theme
       </button>
+
       <button class="nav" data-logout>
         ↪ &nbsp; Sign out
       </button>
@@ -239,10 +286,13 @@
 
   <main>
     <div class="topbar">
-      <button class="btn secondary mobile-only"
+      <button
+        class="btn secondary mobile-only"
         data-menu-toggle
         aria-expanded="false"
-        aria-label="Toggle navigation">☰</button>
+        aria-label="Toggle navigation">
+        ☰
+      </button>
 
       <span class="muted small" data-email></span>
 
@@ -259,10 +309,14 @@
 
       <header class="studio-header">
         <div>
-          <p class="studio-eyebrow">YOUR PERSONAL LEARNING WORKSPACE</p>
+          <p class="studio-eyebrow">
+            YOUR PERSONAL LEARNING WORKSPACE
+          </p>
+
           <h1 class="studio-title" data-course-title>
             Loading Course Studio...
           </h1>
+
           <p class="muted" data-course-subtitle>
             Your learning materials, organized into one workspace.
           </p>
@@ -271,102 +325,184 @@
 
       <div class="studio-grid">
 
+        <!-- LEFT COLUMN -->
+
         <section>
 
           <div class="studio-panel">
             <h2>Learning overview</h2>
+
             <p class="studio-description">
               Your course workspace is ready for learning.
               Add supporting documents to build a broader knowledge base.
-            </p>
-
-            <div class="studio-progress">
-              <span></span>
-            </div>
-
-            <p class="muted small">
-              Learning progress will appear here.
+              Your selected materials are listed below.
             </p>
           </div>
 
           <div class="studio-panel">
             <h2>Learning materials</h2>
+
             <p class="studio-description">
               Your selected documents are the sources for this workspace.
             </p>
 
             <div id="selected-sources">
-              <p class="muted">Loading source documents...</p>
+              <p class="muted">
+                Loading source documents...
+              </p>
             </div>
           </div>
 
           <div class="studio-panel">
             <h2>Course learning tools</h2>
+
             <p class="studio-description">
               Your learning tools will be organized around the selected
               source materials.
             </p>
 
             <div class="studio-tools">
+
               <div class="studio-tool">
                 <strong>AI Notes</strong>
-                <p>Understand and summarize your course materials.</p>
+                <p>
+                  Understand and summarize your course materials.
+                </p>
               </div>
 
               <div class="studio-tool">
                 <strong>Flashcards</strong>
-                <p>Review important concepts and definitions.</p>
+                <p>
+                  Review important concepts and definitions.
+                </p>
               </div>
 
               <div class="studio-tool">
                 <strong>Quizzes</strong>
-                <p>Test your understanding of the material.</p>
+                <p>
+                  Test your understanding of the material.
+                </p>
               </div>
 
               <div class="studio-tool">
                 <strong>AI Tutor</strong>
-                <p>Learn difficult concepts through explanations.</p>
+                <p>
+                  Learn difficult concepts through explanations.
+                </p>
               </div>
 
               <div class="studio-tool">
                 <strong>Audio Learning</strong>
-                <p>Explore your learning materials through audio.</p>
+                <p>
+                  Explore your learning materials through audio.
+                </p>
               </div>
 
               <div class="studio-tool">
                 <strong>Study Planner</strong>
-                <p>Organize your learning sessions.</p>
+                <p>
+                  Organize your learning sessions.
+                </p>
               </div>
+
             </div>
           </div>
 
         </section>
 
+        <!-- RIGHT COLUMN -->
+
         <aside>
 
+          <!-- CIRCULAR STUDY PROGRESS -->
+
+          <div class="studio-panel study-progress-card">
+
+            <h2>Study Progress</h2>
+
+            <svg
+              class="study-progress-circle"
+              viewBox="0 0 120 120"
+              role="img"
+              aria-label="Study progress: 0 percent">
+
+              <circle
+                class="study-progress-track"
+                cx="60"
+                cy="60"
+                r="48">
+              </circle>
+
+              <circle
+                class="study-progress-value"
+                cx="60"
+                cy="60"
+                r="48">
+              </circle>
+
+              <text
+                class="study-progress-number"
+                x="60"
+                y="67">
+                0%
+              </text>
+
+            </svg>
+
+            <p class="study-progress-caption">
+              Overall learning completion
+            </p>
+
+            <p class="muted small">
+              Lesson and activity tracking will appear here as you complete
+              learning tasks.
+            </p>
+
+          </div>
+
+          <!-- COURSE SOURCES -->
+
           <div class="studio-panel">
+
             <h2>Course sources</h2>
+
             <p class="studio-description">
               Select additional processed documents to use as supporting
               sources in this workspace.
             </p>
 
-            <div id="available-sources" class="source-picker">
-              <p class="muted">Loading your library...</p>
+            <div
+              id="available-sources"
+              class="source-picker">
+
+              <p class="muted">
+                Loading your library...
+              </p>
+
             </div>
 
             <button
               class="btn full"
               id="add-sources-button"
               type="button">
+
               Add selected sources
+
             </button>
 
-            <p id="source-status" class="studio-status"
-              role="status" aria-live="polite"></p>
+            <p
+              id="source-status"
+              class="studio-status"
+              role="status"
+              aria-live="polite">
+            </p>
+
           </div>
 
+          <!-- WORKSPACE INFORMATION -->
+
           <div class="studio-panel">
+
             <h2>Workspace information</h2>
 
             <p class="studio-description">
@@ -377,6 +513,7 @@
             <p class="studio-description">
               <strong>Workspace:</strong> Active
             </p>
+
           </div>
 
         </aside>
